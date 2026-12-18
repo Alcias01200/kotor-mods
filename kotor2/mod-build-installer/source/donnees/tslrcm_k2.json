@@ -1,0 +1,94 @@
+{
+ "note": "TSLRCM 1.8.6 (tslrcm2022.exe, Inno Setup) : un type d'installation par langue. Empreintes des modules propres a chaque langue, relevees avec innoextract dans l'installateur (sans l'executer), verifiees sur la bibliotheque de Alcias01200 (301nar.mod francais = 4 534 128 octets).",
+ "installateur_sha256": "94c99c4807da4b304de6e0efed1be55e0f43d13cc5a274582ed3323ac0e2f1a6",
+ "types": {
+  "en": "english",
+  "fr": "français",
+  "de": "deutsch",
+  "it": "italiano",
+  "es": "español",
+  "pl": "polski",
+  "ru": "russian"
+ },
+ "composants_internes": {
+  "en": "main",
+  "fr": "rrr",
+  "de": "ttt",
+  "it": "eee",
+  "es": "www",
+  "pl": "qqq",
+  "ru": "(base)"
+ },
+ "empreintes": {
+  "es": {
+   "301nar.mod": {
+    "sha256": "0e3d9cb97dafcdd6e8a145a48024096f363cbd75553d4090c5402875b1724d54",
+    "taille": 4533784
+   },
+   "351nar.mod": {
+    "sha256": "a00ff1a574f15d2574413ef24a9f7dc22af043e29bc6e681848d2337f201b32f",
+    "taille": 2402588
+   }
+  },
+  "fr": {
+   "301nar.mod": {
+    "sha256": "d0419ec7ca69fe0d83d4fb1438bb716007da0193916febebce9ba906475d5e7d",
+    "taille": 4534128
+   },
+   "351nar.mod": {
+    "sha256": "791b6ce983415bddb3944a184d319eaadbd09466b0406131f843e155a9438768",
+    "taille": 2402588
+   }
+  },
+  "en": {
+   "301nar.mod": {
+    "sha256": "f5c74da50383ee654c936e5648946f7fc9a448927f7673b252927c59234fd134",
+    "taille": 4528307
+   },
+   "351nar.mod": {
+    "sha256": "7ed1c02164ab1ea06af7cd65116acd4a10203e630aa26cb87968ef15790516e4",
+    "taille": 2402875
+   }
+  },
+  "de": {
+   "301nar.mod": {
+    "sha256": "a5fa5f787b399ec09ed6cc0fec5130b09602e6f18db91fbb8b5ab73d13b9f2a3",
+    "taille": 4534046
+   },
+   "351nar.mod": {
+    "sha256": "02ca5135ef9c939c09bbc4fd3aa5b5af0f7ed52d30901d9461a09d7600ade482",
+    "taille": 2402588
+   }
+  },
+  "pl": {
+   "301nar.mod": {
+    "sha256": "82fb8e0dda05ccde9c841bdd76040f43202190a8b0f9821810f0a1e981206a66",
+    "taille": 4534088
+   },
+   "351nar.mod": {
+    "sha256": "8469d84e1f6ac8bd46c3b727335392213325686205eb580fd585e2047848a5b0",
+    "taille": 2402588
+   }
+  },
+  "ru": {
+   "301nar.mod": {
+    "sha256": "836a9137927b59f4b75186e580664e611f672fc63037a25358a2255ff9a6f396",
+    "taille": 4819804
+   },
+   "351nar.mod": {
+    "sha256": "a91e8bdf6e5b90aca13e695fbbe33202a68dd142f7bb298cd61266b4a854db55",
+    "taille": 2423792
+   }
+  },
+  "it": {
+   "301nar.mod": {
+    "sha256": "d7870fd00e6233abfca8c1100374a99f33ca0be3af169523ff58c4d9935baf47",
+    "taille": 4533892
+   },
+   "351nar.mod": {
+    "sha256": "deb712fbbbc698da86e25e5f6043418d9bcfd74f12a7834598fc85f0ea09908c",
+    "taille": 2402588
+   }
+  }
+ }
+}

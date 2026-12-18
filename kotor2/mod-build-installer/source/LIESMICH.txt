@@ -1,0 +1,179 @@
+﻿KOTOR 2 MOD BUILD INSTALLER - NEOCITIES-BUILD - VERSION 1.0.4
+
+LESEN SIE ZUERST DEN GUIDE
+Es wird dringend empfohlen, den Neocities-Guide zu lesen:
+https://kotor.neocities.org/modding/mod_builds/k2/full
+Er stellt jeden Mod des Builds vor und gibt an, welche Datei
+herunterzuladen ist, wenn eine Seite mehrere anbietet. Das
+Installationsprogramm zeigt diese Angaben ebenfalls an (klicken Sie auf
+einen Mod in der Liste), aber maßgeblich ist der Guide: Im Zweifel
+vertrauen Sie dem Guide.
+Ein Unterschied: Befolgen Sie nicht die Installationsanweisungen des
+Guides. Laden Sie nur die Archive herunter, ohne sie zu öffnen: Das
+Installationsprogramm wendet diese Anweisungen für Sie an. Eine falsche
+Datei ist der häufigste Grund, warum ein Mod „nicht gefunden“ bleibt.
+
+BEVOR SIE BEGINNEN
+- KOTOR 2 für Windows, Steam- oder GOG-Version, frisch installiert (ohne
+  Mods). Behalten Sie eine Kopie Ihres aktuellen Spiels, wenn sie Ihnen
+  wichtig ist. Die GOG-Version wird erkannt, wurde aber noch nicht mit
+  einem echten GOG-Spiel getestet: Rückmeldungen sind willkommen.
+- Das Installationsprogramm arbeitet nur mit einem sauberen Spiel: Ein
+  Spiel, das es bereits verändert hat, lehnt es ab. Fehlte Ihnen ein
+  Mod, installieren Sie das Spiel neu und starten Sie das
+  Installationsprogramm erneut (Ihre Archive bleiben erhalten, die
+  Installation dauert nur wenige Minuten).
+- Steam: Beenden Sie das Abonnement aller Workshop-Inhalte für KOTOR 2
+  (TSLRCM eingeschlossen). Der Build installiert sein eigenes TSLRCM;
+  beide dürfen nicht gemischt werden. Das Installationsprogramm warnt
+  Sie, wenn noch etwas vorhanden ist.
+- Steam: Behalten Sie die normale Version des Spiels. Das
+  Installationsprogramm lehnt die alte Version (Zweig „legacypc“) ab und
+  erklärt, wie Sie sie verlassen.
+- 7-Zip installiert, möglichst in einer aktuellen Version (kostenlos:
+  https://www.7-zip.org): Es öffnet die .7z- und .rar-Archive der Mods.
+- Freier Speicherplatz: mit den optionalen Zwischensequenzen von Pops
+  Maellard in 2560x1440 etwa 35 GB für die Archive, weitere 35 GB für
+  das Spiel und 30 GB vorübergehend auf dem Windows-Laufwerk während der
+  Installation, also etwa 100 GB, wenn alles auf demselben Laufwerk
+  liegt. Ohne Zwischensequenzen: etwa 8 GB für die Archive und 15 GB für
+  das Spiel, dazu etwas vorübergehender Speicherplatz. Das
+  Installationsprogramm zeigt Ihren freien Speicherplatz an und warnt
+  Sie, wenn er knapp werden könnte. Nach der Installation können Sie die
+  Archive löschen.
+- Ein neues Spiel wird empfohlen: Ein Spielstand von vor dem Build kann
+  alte Gegenstände und Gebiete behalten.
+
+SPRACHE DES SPIELS
+Das Installationsprogramm liest die Sprache Ihres Spiels aus dialog.tlk:
+- Deutsches, italienisches oder spanisches Spiel: Das Paket Ihrer
+  Sprache wird hinzugefügt (übersetzte Mods, Lauftext am Anfang in Ihrer
+  Sprache). Diese Pakete sind VORABVERSIONEN (v0.9): Sie wurden mit
+  Hilfe von KI übersetzt und noch nicht von Muttersprachlern geprüft;
+- Französisches Spiel: Das französische Paket wird hinzugefügt
+  (übersetzte Mods, korrigierte Tippfehler im Spieltext, französischer
+  Lauftext, optionale französische Lippensynchronisation);
+- Englisches Spiel: Die Mods werden so installiert, wie ihre Autoren sie
+  erstellt haben.
+TSLRCM wird in der Sprache Ihres Spiels installiert, ohne dass Sie etwas
+beantworten müssen. Das Fenster des Installationsprogramms gibt es auf
+Deutsch, Englisch, Französisch, Spanisch und Italienisch (Auswahl auf
+der ersten Seite).
+
+SPRACHPAKETE (deutsches, italienisches, spanisches oder französisches Spiel)
+Die Pakete sind nicht im Installationsprogramm enthalten: Wie die
+anderen Mods laden Sie das Paket Ihrer Sprache (TradDE_KOTOR2_v….zip,
+TradIT_…, TradES_…, TradFR_…) von seiner Seite herunter:
+https://deadlystream.com/files/file/3175-french-translation-patch-for-the-neocities-k2-mod-build/
+Eine Seite für alle Sprachen: Nehmen Sie nur Ihres und lassen Sie die
+.zip-Datei unverändert in Ihrem Download-Ordner. Das
+Installationsprogramm zeigt es oben auf der Seite „Mods“ an (Zeile
+„Übers.“) und öffnet seine Seite, wenn es fehlt.
+Mit einer weiblichen Spielfigur werden die Dialoge der Mods normal
+angezeigt: Die Pakete füllen auch die weibliche Fassung jeder Zeile, mit
+der weiblichen Form, wo die Sprache eine braucht. In einem französischen
+Spiel stehen auch 717 Texte des Originalspiels in der weiblichen Form.
+
+OPTIONALE MODS
+Die Seite „Auswahl“ beschreibt jeden von ihnen; entfernen Sie den Haken
+bei denen, die Sie nicht möchten:
+- Honest Merchant;
+- HD PC Portraits oder stattdessen Stylized Portraits TSL (das eine oder
+  das andere);
+- K2 Cutscenes Rescaled (Pops Maellard): hochskalierte
+  Zwischensequenzen, etwa 24 GB zum Herunterladen. Nehmen Sie die beiden
+  Dateien der Auflösung, die Ihrem Bildschirm am nächsten kommt;
+- KOTOR 2 HD Cutscenes (Alcias01200) anstelle des vorherigen: etwa 10 GB
+  zum Herunterladen. Sie können auch keinen von beiden wählen;
+- K2 Loading Screen Rescaled (Pops Maellard);
+- Französische Lippensynchronisation (nur französisches Spiel);
+- Deutsche Lippensynchronisation (nur deutsches Spiel);
+- HD-Lauftext am Anfang, standardmäßig angekreuzt: Ist die
+  heruntergeladene Datei nicht in der Sprache des Spiels, fragt das
+  Installationsprogramm nach;
+- Unsichtbare Kopfbedeckungen (Invisible Headgear), standardmäßig nicht
+  angekreuzt: Masken, Visiere und Brillen bleiben ausgerüstet, werden
+  aber nicht mehr angezeigt.
+Ein optionaler Mod, den Sie nicht heruntergeladen haben, wird einfach
+weggelassen.
+
+SCHRITTE
+1. Entpacken Sie diese Datei und starten Sie Installateur_K2.exe.
+2. Geben Sie den Ordner des Spiels und den Ordner an, in dem Ihre
+   Downloads landen (Ihr Download-Ordner ist geeignet).
+3. Seite „Mods“: Die Schaltfläche unten links öffnet die Download-Seiten
+   in Zehnergruppen. Klicken Sie auf einen Mod, um zu lesen, welche
+   Datei Sie nehmen sollen. Speichern Sie die Archive, ohne sie zu
+   öffnen.
+4. Klicken Sie auf „Erneut analysieren“ und fahren Sie dann mit den
+   nächsten 10 fort, bis alle Mods „gefunden“ sind. Sie können das
+   Installationsprogramm schließen und später weitermachen: Die bereits
+   heruntergeladenen Archive werden erkannt.
+5. Seite „Auswahl“: Die Einstellungen des Builds sind mit einem Stern
+   markiert; ändern Sie sie, wenn Sie möchten. Starten Sie dann die
+   Installation (einige Minuten).
+6. 3C-FD Patcher (J): Das Installationsprogramm öffnet das Werkzeug zu
+   Beginn der Installation und erinnert Sie an das Vorgehen.
+   Registerkarte „Patches“: Klicken Sie auf „Load exe“ (das Werkzeug
+   findet swkotor2.exe selbst), haken Sie alle Patches AUSSER
+   „Borderless Window“ an und klicken Sie dann auf „Apply“. „Save ini“
+   speichert nur Ihre Spieleinstellungen: Es ersetzt „Apply“ nicht.
+   Schließen Sie das Werkzeug: Das Installationsprogramm prüft, ob die
+   Patches angewendet sind, und bietet das Werkzeug erneut an, wenn
+   einer fehlt.
+
+GUT ZU WISSEN
+- Deadly Stream zeigt beim Klick auf Download manchmal „Something went
+  wrong“ an: Gehen Sie zur vorherigen Seite zurück (Pfeil nach links)
+  und klicken Sie erneut. F5 genügt nicht.
+- Manche Virenschutzprogramme melden das Installationsprogramm
+  (allgemeine Erkennung von Python-Programmen). Das ist ein Fehlalarm:
+  Siehe den VirusTotal-Bericht auf der Seite des Mods. Fügen Sie bei
+  Bedarf eine Ausnahme hinzu.
+- Windows kann beim ersten Start „Der Computer wurde durch Windows
+  geschützt“ anzeigen: Das ist bei einem kostenlosen, nicht signierten
+  Programm normal. Klicken Sie auf „Weitere Informationen“ und dann auf
+  „Trotzdem ausführen“.
+- AMD-Grafikkarten: Ein Spieler mit einer Radeon RX 6800 XT konnte KOTOR
+  2 mit dem Build nicht spielen (schwarzer Bildschirm,
+  Zeitüberschreitungen des Treibers). Die Ursache ist nicht bekannt.
+  Wenn Sie eine AMD-Karte haben, starten Sie das Spiel zuerst ohne Mods:
+  Läuft es nicht richtig, wird der Build daran nichts ändern.
+  Rückmeldungen sind willkommen, mit Kartenmodell und Treiberversion.
+- Eine doppelt heruntergeladene Datei („(1)“ im Namen) ist harmlos: Das
+  Installationsprogramm behält nur eine.
+- Das Installationsprogramm fügt einige eigene Korrekturen hinzu, die am
+  Ende angewendet und einzeln im Protokoll aufgeführt werden (Tippfehler
+  im ursprünglichen Spieltext, stapelbar gemachte Gegenstände, Attons
+  Dialog bei der Ankunft auf Dxun).
+- Alles, was das Installationsprogramm in Ihrem Spiel ersetzt, wird im
+  Ordner „sauvegarde_installateur“ des Spiels gesichert.
+- Das Protokoll installateur_k2.log und Credits.txt werden in den
+  Spielordner geschrieben. Wenn etwas schiefgeht, hängen Sie das
+  Protokoll an Ihre Nachricht an.
+
+DANKSAGUNG
+Jeder Mod bleibt das Werk seines Autors: Name und Link werden bei jedem
+Schritt angezeigt und in Credits.txt gesammelt. Jeder Autor kann
+verlangen, dass sein Mod aus diesem Installationsprogramm entfernt wird.
+Der Build und seine Reihenfolge stammen aus dem Neocities-Guide (KOTOR
+Community Portal), betreut von Snigaroo und JCarter426.
+3C-FD Patcher: J. TSLRCM: zbyl2, DarthStoney, Hassat Hunter und
+VarsityPuppet.
+Lauftext am Anfang: Alcias01200; französische Fassung von JCarter426,
+italienische Korrektur von Salk.
+KOTOR 2 HD Cutscenes (optional): Alcias01200; TSLRCM-Videos von zbyl2,
+DarthStoney, Hassat Hunter und VarsityPuppet; Extended-Enclave-Video von
+danil-ch und Darth Hayze.
+Werkzeuge: HoloPatcher / PyKotor (th3w1zard1, LGPL-3.0), TSLPatcher
+(stoffe, Fair Strides).
+Installationsprogramm sowie französisches, deutsches, italienisches und
+spanisches Sprachpaket: Alcias01200, erstellt mit Hilfe von Claude (KI
+von Anthropic).
+Hintergrundbild: entworfen von Alcias01200, erzeugt mit Microsoft
+Designer und Google Gemini (KI), hochskaliert mit Real-ESRGAN.
+Tests und Prüfung des Installationsprogramms: The_Chaser_One und
+PoopaPapaPalpatine.
+
+Hinweis: Diese deutsche Anleitung wurde mit Hilfe von KI übersetzt. Im
+Zweifel gilt die englische Fassung (README_EN.txt).

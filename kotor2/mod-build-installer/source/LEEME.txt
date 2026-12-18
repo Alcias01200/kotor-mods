@@ -1,0 +1,157 @@
+﻿KOTOR 2 MOD BUILD INSTALLER - BUILD NEOCITIES - VERSIÓN 1.0.4
+
+LEE PRIMERO LA GUÍA
+Se recomienda encarecidamente leer la guía Neocities:
+https://kotor.neocities.org/modding/mod_builds/k2/full
+Presenta cada mod de la build e indica qué archivo descargar cuando una
+página ofrece varios. El instalador también muestra estas indicaciones
+(haz clic en un mod de la lista), pero la referencia es la guía: en caso
+de duda, fíate de la guía.
+Una diferencia: no sigas las instrucciones de instalación de la guía.
+Descarga solo los archivos, sin abrirlos: el instalador aplica esas
+instrucciones por ti. Un archivo equivocado es el motivo más habitual
+por el que un mod sigue «sin encontrar».
+
+ANTES DE EMPEZAR
+- KOTOR 2 para Windows, versión de Steam o GOG, recién instalado (sin
+  mods). Guarda una copia de tu juego actual si te importa. La versión
+  de GOG se reconoce, pero todavía no se ha probado con un juego de GOG
+  real: tus comentarios son bienvenidos.
+- El instalador solo trabaja con un juego limpio: rechaza un juego que
+  ya ha modificado. Si te faltaba un mod, vuelve a instalar el juego y
+  ejecuta de nuevo el instalador (tus archivos se conservan y la
+  instalación dura unos minutos).
+- Steam: cancela la suscripción a todos los elementos del Workshop de
+  KOTOR 2 (incluido TSLRCM). La build instala su propio TSLRCM; los dos
+  no deben mezclarse. El instalador te avisa si queda alguno.
+- Steam: conserva la versión normal del juego. El instalador rechaza la
+  versión antigua (rama «legacypc») y explica cómo salir de ella.
+- 7-Zip instalado, preferiblemente en una versión reciente (gratuito:
+  https://www.7-zip.org): abre los archivos .7z y .rar de los mods.
+- Espacio libre: con las cinemáticas opcionales de Pops Maellard en
+  2560x1440, unos 35 GB para los archivos descargados, 35 GB más para el
+  juego y 30 GB temporales en el disco de Windows durante la
+  instalación, es decir, unos 100 GB si todo está en el mismo disco. Sin
+  cinemáticas: unos 8 GB para los archivos descargados y 15 GB para el
+  juego, más un poco de espacio temporal. El instalador muestra tu
+  espacio libre y te avisa si puede faltar. Una vez terminada la
+  instalación, puedes borrar los archivos descargados.
+- Se recomienda empezar una partida nueva: una partida guardada antes de
+  la build puede conservar objetos y zonas antiguos.
+
+IDIOMA DEL JUEGO
+El instalador lee el idioma de tu juego en dialog.tlk:
+- Juego en español, alemán o italiano: se añade el paquete de tu idioma
+  (mods traducidos, texto de apertura en tu idioma). Estos paquetes son
+  VERSIONES PRELIMINARES (v0.9): traducidos con ayuda de IA, todavía no
+  los han revisado hablantes nativos;
+- Juego en francés: se añade el paquete francés (mods traducidos,
+  erratas del texto del juego corregidas, texto de apertura en francés,
+  sincronización labial francesa opcional);
+- Juego en inglés: los mods se instalan tal como los hicieron sus
+  autores.
+TSLRCM se instala en el idioma de tu juego, sin preguntas que responder.
+La ventana del instalador está disponible en español, inglés, francés,
+alemán e italiano (elección en la primera página).
+
+PAQUETES DE TRADUCCIÓN (juego en español, alemán, italiano o francés)
+Los paquetes no vienen incluidos en el instalador: como los demás mods,
+descargas el de tu idioma (TradES_KOTOR2_v….zip, TradDE_…, TradIT_…,
+TradFR_…) desde su página:
+https://deadlystream.com/files/file/3175-french-translation-patch-for-the-neocities-k2-mod-build/
+Una sola página para todos los idiomas: coge solo el tuyo y deja el .zip
+tal cual en tu carpeta de descargas. El instalador lo muestra en la
+parte superior de la página «Mods» (línea «Trad.») y abre su página si
+falta.
+Con un personaje femenino, los diálogos de los mods se muestran con
+normalidad: los paquetes también rellenan la versión femenina de cada
+frase, con la forma femenina cuando el idioma la necesita. En un juego
+en francés, 717 textos del juego original también aparecen en femenino.
+
+MODS OPCIONALES
+La página «Opciones» describe cada uno; desmarca los que no quieras:
+- Honest Merchant;
+- HD PC Portraits, o Stylized Portraits TSL en su lugar (uno u otro);
+- K2 Cutscenes Rescaled (Pops Maellard): cinemáticas reescaladas, unos
+  24 GB que descargar. Coge los dos archivos de la resolución más
+  cercana a la de tu pantalla;
+- KOTOR 2 HD Cutscenes (Alcias01200), en lugar del anterior: unos 10 GB
+  que descargar. También puedes no elegir ninguno;
+- K2 Loading Screen Rescaled (Pops Maellard);
+- Sincronización labial francesa (solo juego en francés);
+- Sincronización labial alemana (solo juego en alemán);
+- Texto de apertura en HD, marcado por defecto: si el archivo descargado
+  no está en el idioma del juego, el instalador te pide confirmación;
+- Máscaras invisibles (Invisible Headgear), desmarcado por defecto:
+  máscaras, viseras y gafas siguen equipadas pero ya no se ven.
+Un mod opcional que no hayas descargado simplemente se omite.
+
+PASOS
+1. Descomprime este archivo y ejecuta Installateur_K2.exe.
+2. Indica la carpeta del juego y la carpeta donde llegan tus descargas
+   (tu carpeta Descargas sirve).
+3. Página «Mods»: el botón de abajo a la izquierda abre las páginas de
+   descarga de 10 en 10. Haz clic en un mod para leer qué archivo coger.
+   Guarda los archivos sin abrirlos.
+4. Pulsa «Volver a analizar» y pasa a los 10 siguientes, hasta que todos
+   los mods estén «encontrados». Puedes cerrar el instalador y seguir
+   más tarde: los archivos ya descargados se reconocerán.
+5. Página «Opciones»: los ajustes de la build llevan una estrella;
+   cámbialos si quieres. Después inicia la instalación (unos minutos).
+6. 3C-FD Patcher (J): el instalador abre la herramienta al principio de
+   la instalación y te recuerda qué hacer. Pestaña «Patches»: pulsa
+   «Load exe» (la herramienta encuentra swkotor2.exe sola), marca todos
+   los parches SALVO «Borderless Window» y pulsa «Apply». «Save ini»
+   solo guarda tus ajustes del juego: no sustituye a «Apply». Cierra la
+   herramienta: el instalador comprueba que los parches están aplicados
+   y te vuelve a ofrecer la herramienta si falta alguno.
+
+CONVIENE SABER
+- Deadly Stream a veces muestra «Something went wrong» al pulsar
+  Download: vuelve a la página anterior (flecha atrás) y pulsa de nuevo.
+  F5 no basta.
+- Algunos antivirus señalan el instalador (detección genérica de
+  programas en Python). Es un falso positivo: consulta el informe de
+  VirusTotal en la página del mod. Añade una excepción si hace falta.
+- Windows puede mostrar «Windows protegió su PC» la primera vez: es
+  normal en un programa gratuito sin firma. Pulsa «Más información» y
+  luego «Ejecutar de todas formas».
+- Tarjetas gráficas AMD: un jugador con una Radeon RX 6800 XT no pudo
+  jugar a KOTOR 2 con la build (pantalla negra, bloqueos del
+  controlador). La causa no se conoce. Si tienes una tarjeta AMD, inicia
+  primero el juego sin mods: si no funciona bien, la build no lo
+  arreglará. Tus comentarios son bienvenidos, con el modelo de la
+  tarjeta y la versión del controlador.
+- Un archivo descargado dos veces («(1)» en el nombre) no causa
+  problemas: el instalador conserva solo uno.
+- El instalador añade algunas correcciones propias, aplicadas al final y
+  enumeradas una a una en el registro (erratas del texto original,
+  objetos que pasan a ser apilables, diálogo de Atton al llegar a Dxun).
+- Todo lo que el instalador sustituye en tu juego se guarda en la
+  carpeta «sauvegarde_installateur» del juego.
+- El registro installateur_k2.log y Credits.txt se escriben en la
+  carpeta del juego. Si algo sale mal, adjunta el registro a tu mensaje.
+
+CRÉDITOS
+Cada mod sigue siendo obra de su autor: su nombre y su enlace se
+muestran en cada paso y se reúnen en Credits.txt. Cualquier autor puede
+pedir que su mod se retire de este instalador.
+La build y su orden proceden de la guía Neocities (KOTOR Community
+Portal), mantenida por Snigaroo y JCarter426.
+3C-FD Patcher: J. TSLRCM: zbyl2, DarthStoney, Hassat Hunter y
+VarsityPuppet.
+Texto de apertura: Alcias01200; versión francesa de JCarter426,
+corrección italiana de Salk.
+KOTOR 2 HD Cutscenes (opcional): Alcias01200; vídeos de TSLRCM de zbyl2,
+DarthStoney, Hassat Hunter y VarsityPuppet; vídeo de Extended Enclave de
+danil-ch y Darth Hayze.
+Herramientas: HoloPatcher / PyKotor (th3w1zard1, LGPL-3.0), TSLPatcher
+(stoffe, Fair Strides).
+Instalador y paquetes de traducción francés, alemán, italiano y español:
+Alcias01200, hechos con ayuda de Claude (IA de Anthropic).
+Imagen de fondo: diseñada por Alcias01200, generada con Microsoft
+Designer y Google Gemini (IA), ampliada con Real-ESRGAN.
+Pruebas y revisión del instalador: The_Chaser_One y PoopaPapaPalpatine.
+
+Nota: esta guía en español se ha traducido con ayuda de IA. En caso de
+duda, prevalece la versión inglesa (README_EN.txt).

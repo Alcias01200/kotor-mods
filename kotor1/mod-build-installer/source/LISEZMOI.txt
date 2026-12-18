@@ -1,0 +1,112 @@
+﻿INSTALLATEUR KOTOR 1 - BUILD NEOCITIES - VERSION 1.5.2
+
+LISEZ D'ABORD LE GUIDE
+Il est fortement conseillé de lire le guide Neocities :
+https://kotor.neocities.org/modding/mod_builds/k1/full
+Il présente chaque mod de la build et indique quel fichier télécharger
+quand une page en propose plusieurs. L'installateur l'affiche aussi
+(cliquez sur un mod dans la liste), mais le guide fait référence : en cas
+de doute, fiez-vous au guide. Un mauvais fichier est la raison la plus
+fréquente pour laquelle un mod reste « introuvable ».
+
+AVANT DE COMMENCER
+- KOTOR 1 en version Steam ou GOG, sur une installation propre (aucun mod).
+  Gardez une copie de votre jeu actuel si vous y tenez.
+- 7-Zip installé, de préférence dans une version récente (gratuit :
+  https://www.7-zip.org) : il ouvre les archives .7z et .rar des mods.
+- Environ 15 Go de place libre pour les téléchargements et le jeu moddé.
+  Les cinématiques HD en français (facultatives) demandent environ 23 Go de
+  plus pendant l'installation (archive, décompression temporaire sur le
+  disque C: et copie dans le jeu), puis 7,6 Go une fois installées.
+  Alternative en anglais : les cinématiques HD de Naelavok (KotOR 1
+  Remastered (AI Upscaled) Cutscenes), environ 3 Go en 2560x1440 ;
+  ignorez la modification de l'exe décrite sur sa page, KMRP s'en charge.
+
+LANGUE DU JEU
+L'installateur lit la langue de votre jeu dans dialog.tlk :
+- jeu en français : le pack français s'ajoute (mods traduits, coquilles et
+  apostrophes du texte du jeu corrigées, cinématiques HD en français en
+  option) ;
+- jeu en allemand : le pack allemand s'ajoute (mods traduits, cinématiques
+  HD en allemand en option). Ce pack est une PRÉVERSION : traduit avec
+  l'aide de l'IA, il n'a pas encore été relu par des germanophones ;
+- jeu en espagnol : le pack espagnol s'ajoute (mods traduits, cinématiques
+  HD en espagnol en option). C'est aussi
+  une PRÉVERSION, traduite avec l'aide de l'IA et pas encore relue ;
+- jeu en italien : le pack italien s'ajoute (mods traduits, cinématiques
+  HD en italien en option). C'est aussi une PRÉVERSION, traduite avec
+  l'aide de l'IA et pas encore relue ;
+- jeu en anglais ou en polonais : les mods sont installés
+  tels que leurs auteurs les ont faits, en anglais. Quand un mod existe
+  dans la langue du jeu (par exemple Manaan Fast Travel System), prenez
+  cette version : l'installateur la reconnaît.
+La fenêtre de l'installateur s'affiche en français, en anglais, en
+allemand, en espagnol ou en italien (choix sur la première page).
+
+PACKS DE TRADUCTION (jeu en français, allemand, espagnol ou italien)
+Depuis la version 1.4, les packs de traduction ne sont plus intégrés à
+l'installateur : comme les autres mods, vous téléchargez celui de votre
+langue (TradFR_KOTOR1_v….zip, TradDE_…, TradES_…, TradIT_…) sur sa page :
+https://deadlystream.com/files/file/3188-french-translation-patch-for-the-neocities-k1-mod-build/
+Une seule page pour toutes les langues : prenez seulement la vôtre et
+laissez le .zip tel quel dans votre dossier de téléchargements.
+L'installateur l'affiche en tête de la page « Mods » (ligne « Trad. ») et
+ouvre sa page s'il manque. Les packs allemand, espagnol et italien sont
+des préversions : nous recherchons des relecteurs !
+
+MODS FACULTATIFS
+Les mods que le guide classe « 4 - Optional » (14 au total, par exemple
+Yavin Station Hangar, JC's Jedi Tailor ou Trandoshans Rescaled) sont
+cochés par défaut, comme dans la build, et la page « Choix » décrit
+chacun d'eux : décochez ceux que vous ne voulez pas. Si un autre mod ou
+correctif dépend d'un mod facultatif, il est écarté lui aussi (par
+exemple Grenades and Mines HD a besoin de High-Poly Grenades) ; la page
+vous l'indique.
+Stylized Portraits (Tinman888, version Light) est aussi proposé comme
+alternative aux portraits HD : absent de la build, il est décoché par
+défaut.
+
+ÉTAPES
+1. Décompressez ce .zip et lancez Installateur_K1.exe.
+2. Indiquez le dossier du jeu et le dossier où arrivent vos téléchargements
+   (votre dossier Téléchargements convient).
+3. Page « Mods » : le bouton « Ouvrir les pages des mods à télécharger »
+   ouvre les pages par lots de 10. Cliquez sur un mod pour lire quel fichier
+   prendre. Ne décompressez rien : déposez les archives telles quelles.
+4. Cliquez sur « Réanalyser » jusqu'à ce que tous les mods soient « trouvés ».
+   Les mods marqués « facultatif » peuvent être laissés de côté : inutile
+   de les télécharger.
+5. Page « Choix » : les réglages de la build sont marqués ★ ; modifiez-les
+   si vous le souhaitez. Puis lancez l'installation (quelques minutes).
+6. KMRP (KOTOR Modern Restoration Patch) : téléchargez KMRP-Windows-....exe
+   avec les autres mods. L'installateur le lance à la fin : vérifiez qu'il
+   pointe sur le dossier de votre jeu, gardez les options par défaut.
+
+BON À SAVOIR
+- Deadly Stream affiche parfois « Something went wrong » au clic sur
+  Download : revenez à la page précédente (flèche ←) et cliquez de nouveau.
+  La touche F5 ne suffit pas.
+- Certains antivirus signalent l'installateur (détection générique des
+  programmes Python). C'est un faux positif : voir le rapport VirusTotal
+  sur la page du mod. Ajoutez une exception si besoin.
+- Un fichier téléchargé deux fois (« (1) » dans le nom) est sans danger :
+  l'installateur n'en garde qu'un.
+- En haute résolution (1440p, 4K), agrandissez la taille du HUD dans le
+  menu Options > Affichage du jeu : sinon, certains textes
+  (« Se désengager ») débordent.
+- Avec KMRP, la file d'actions de combat se remplit de gauche à droite
+  (et non plus de droite à gauche) : c'est normal.
+- Un objet « Attaque sournoise » (icône blanche, valeur 0) peut apparaître
+  dans l'inventaire. C'est un objet technique du mod Sentinel Sneak Attack
+  with Multiclassing (mod 139), laissé en double par son script : il est
+  sans effet, vous pouvez l'ignorer ou le vendre.
+- Le journal installateur_k1.log et Credits.txt sont écrits dans le dossier
+  du jeu. En cas de problème, joignez le journal à votre message.
+
+CRÉDITS
+Chaque mod reste l'œuvre de son auteur : nom et lien sont affichés à chaque
+étape et réunis dans Credits.txt. Tout auteur peut demander le retrait de son
+mod de cet installateur.
+Installateur et packs de langue français, allemand, espagnol et italien :
+Alcias01200, réalisés avec l'aide de Claude (IA d'Anthropic).
+Image de fond : créée par Alcias01200 avec Microsoft Copilot (IA), retouchée.

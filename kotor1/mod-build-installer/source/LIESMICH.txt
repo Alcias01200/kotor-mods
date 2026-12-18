@@ -1,0 +1,110 @@
+﻿KOTOR 1 INSTALLER - NEOCITIES-MOD-BUILD - VERSION 1.5.2
+
+Dieser Installer richtet den KOTOR-1-Mod-Build aus dem Neocities-Guide
+(https://kotor.neocities.org/modding/mod_builds/k1/full) in der Reihenfolge
+des Guides und mit seinen Einstellungen ein. Sie laden die Mods selbst von
+den Seiten ihrer Autoren herunter; der Installer erkennt sie und
+installiert sie für Sie.
+
+LESEN SIE ZUERST DEN GUIDE
+Wir empfehlen dringend, den Neocities-Guide zu lesen:
+https://kotor.neocities.org/modding/mod_builds/k1/full
+Er stellt jeden Mod des Builds vor und gibt an, welche Datei Sie
+herunterladen müssen, wenn eine Seite mehrere anbietet. Der Installer
+zeigt das ebenfalls an (klicken Sie auf einen Mod in der Liste), aber
+maßgeblich ist der Guide: Im Zweifel gilt der Guide. Eine falsche Datei
+ist der häufigste Grund, warum ein Mod "nicht gefunden" bleibt.
+
+BEVOR SIE BEGINNEN
+- KOTOR 1 (Steam oder GOG), frisch installiert, ohne Mods. Sichern Sie Ihr
+  aktuelles Spiel, wenn es Ihnen wichtig ist.
+- 7-Zip, am besten in einer aktuellen Version (kostenlos:
+  https://www.7-zip.org): öffnet die .7z- und .rar-Archive der Mods.
+- Etwa 15 GB freier Speicherplatz für die Downloads und das gemoddete
+  Spiel.
+- Optional, die deutschen HD-Zwischensequenzen von Alcias01200: etwa 7 GB
+  Download, etwa 23 GB freier Speicherplatz während der Installation und
+  etwa 7,6 GB nach der Installation.
+
+DEUTSCHES SPIEL
+Der Installer liest die Sprache Ihres Spiels aus dialog.tlk. Bei einem
+deutschen Spiel wird das deutsche Sprachpaket hinzugefügt: übersetzte Mods
+und, optional, die deutschen HD-Zwischensequenzen.
+Dieses Sprachpaket ist eine VORSCHAU: Es wurde mit Hilfe von KI übersetzt
+und noch nicht von deutschen Muttersprachlern geprüft. Fehlermeldungen und
+Verbesserungsvorschläge sind sehr willkommen.
+Das Fenster des Installers kann auf Deutsch, Englisch, Französisch,
+Spanisch oder Italienisch angezeigt werden (Auswahl auf der ersten Seite).
+
+DEUTSCHES SPRACHPAKET
+Seit Version 1.4 ist das Sprachpaket nicht mehr im Installer enthalten:
+Wie die anderen Mods laden Sie es (TradDE_KOTOR1_v….zip) von seiner Seite
+herunter:
+https://deadlystream.com/files/file/3188-french-translation-patch-for-the-neocities-k1-mod-build/
+Diese Seite enthält alle Sprachen: Nehmen Sie nur die deutsche und lassen
+Sie die .zip-Datei unverändert in Ihrem Download-Ordner. Der Installer
+zeigt sie oben auf der Seite "Mods" an (Zeile "Übers.") und öffnet ihre
+Seite, wenn sie fehlt. Wir suchen Muttersprachler, die die Übersetzung
+prüfen!
+
+OPTIONALE MODS
+Die Mods, die der Guide als "4 - Optional" einstuft (insgesamt 14, zum
+Beispiel Yavin Station Hangar, JC's Jedi Tailor oder Trandoshans
+Rescaled), sind wie im Build standardmäßig angekreuzt, und die Seite
+"Auswahl" beschreibt jeden von ihnen: Wählen Sie die ab, die Sie nicht
+möchten. Hängt ein anderer Mod oder Patch von einem optionalen Mod ab,
+entfällt er ebenfalls (zum Beispiel braucht Grenades and Mines HD die
+High-Poly Grenades); die Seite zeigt es an.
+Stylized Portraits (Tinman888, Light-Version) wird außerdem als
+Alternative zu den HD-Porträts angeboten: Er ist nicht Teil des Builds
+und daher standardmäßig abgewählt.
+
+SCHRITTE
+1. Entpacken Sie diese .zip-Datei und starten Sie Installateur_K1.exe.
+2. Wählen Sie den Spielordner und den Ordner, in dem Ihre Downloads landen
+   (Ihr Download-Ordner ist geeignet).
+3. Seite "Mods": Die Schaltfläche "Download-Seiten öffnen" öffnet die
+   Seiten in Gruppen zu 10. Klicken Sie auf einen Mod, um zu sehen,
+   welche Datei Sie nehmen müssen. Entpacken Sie nichts: Lassen Sie die
+   Archive so, wie sie sind.
+4. Klicken Sie auf "Erneut analysieren", bis alle Mods "gefunden" sind.
+   Als "optional" markierte Mods können Sie weglassen: Sie müssen sie
+   nicht herunterladen.
+5. Seite "Auswahl": Die Einstellungen des Builds sind mit einem Stern
+   markiert; Sie können sie ändern. Starten Sie dann die Installation
+   (einige Minuten).
+6. KMRP (KOTOR Modern Restoration Patch): Laden Sie KMRP-Windows-....exe
+   mit den anderen Mods herunter. Der Installer startet es am Ende: Prüfen
+   Sie, ob es auf Ihren Spielordner zeigt, und behalten Sie die
+   Standardoptionen bei.
+
+GUT ZU WISSEN
+- Deadly Stream zeigt beim Klick auf Download manchmal "Something went
+  wrong": Gehen Sie zur vorherigen Seite zurück (Pfeil ←) und klicken Sie
+  erneut. F5 reicht nicht.
+- Manche Antivirenprogramme melden den Installer (allgemeine Erkennung von
+  Python-Programmen). Das ist ein Fehlalarm: siehe den VirusTotal-Bericht
+  auf der Mod-Seite. Fügen Sie bei Bedarf eine Ausnahme hinzu.
+- Eine doppelt heruntergeladene Datei ("(1)" im Namen) ist harmlos: Der
+  Installer behält nur eine.
+- In hohen Auflösungen (1440p, 4K) vergrößern Sie das HUD in den
+  Grafikoptionen des Spiels; sonst laufen manche Texte über.
+- Mit KMRP füllt sich die Kampf-Aktionsleiste von links nach rechts
+  (statt von rechts nach links): Das ist normal.
+- Ein Gegenstand "Schleichangriff" (weißes Symbol, Wert 0) kann in
+  Ihrem Inventar erscheinen. Es ist ein technischer Gegenstand des Mods
+  Sentinel Sneak Attack with Multiclassing, von seinem Skript
+  zurückgelassen: Er hat keine Wirkung, Sie können ihn ignorieren oder
+  verkaufen.
+- Das Protokoll installateur_k1.log und Credits.txt werden in den
+  Spielordner geschrieben. Wenn etwas schiefgeht, hängen Sie das Protokoll
+  an Ihre Nachricht an.
+
+CREDITS
+Jeder Mod bleibt das Werk seines Autors: Name und Link werden bei jedem
+Schritt angezeigt und in Credits.txt gesammelt. Jeder Autor kann verlangen,
+dass sein Mod aus diesem Installer entfernt wird.
+Installer und deutsches Sprachpaket: Alcias01200, mit Hilfe von Claude
+(KI von Anthropic).
+Hintergrundbild: erstellt von Alcias01200 mit Microsoft Copilot (KI),
+überarbeitet.
