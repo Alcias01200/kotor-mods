@@ -11,7 +11,7 @@ The opening crawl rebuilt in high definition, in five languages.
 ## Credits
 
 - Original crawl: Obsidian Entertainment, LucasArts and Aspyr.
-- French crawl: JCarter426, used with permission. Italian check: Salk. Format: Pops Maellard.
+- Italian check: Salk. Format: Pops Maellard.
 - Tools: Video2X, Real-ESRGAN, RIFE.
 - Text rebuilding and fixes: Alcias01200, with Claude (Anthropic AI).
 

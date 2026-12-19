@@ -204,6 +204,7 @@ class Correspondance:
     attendus: int
     ajout: str = ""      # dossier(s) de tete de la reference absents de l'archive, recrees a l'extraction
     precision: int = 0   # fichiers de l'empreinte verifies a la taille pres (departage les egalites)
+    seulement: frozenset | None = None   # dossier fourre-tout : seuls fichiers a extraire
 
 
 def evaluer_souple(empreinte: list, c: Conteneur) -> tuple[float, str, int, str]:
@@ -254,6 +255,39 @@ def couverture(n: int, c: Conteneur, racine: str) -> float:
     return min(1.0, n / utiles) if utiles else 0.0
 
 
+def isoler(paq: dict, c: Conteneur, s: float, racine: str, ajout: str):
+    """Dossier (ou archive) fourre-tout : vieil Override, collection de mods decompresses... On ne garde
+    que ce qui appartient au mod, jamais tout le conteneur (journal de Sith Holocron, 18/12/2026 : trois
+    mods de 5 fichiers en avaient copie plus de 5 000 dans Override).
+    Renvoie (racine, ajout, couverture, seulement) ou None si le mod ne peut pas etre isole.
+    « seulement » : chemins (minuscules) des seuls fichiers a extraire, ou None pour tout."""
+    emp, total = paq["empreinte"], paq.get("total", len(paq["empreinte"]))
+    attendus = round(s * total)
+    cv = couverture(attendus, c, racine)
+    if c.genre == "fichier" or cv >= 0.9:
+        return racine, ajout, cv, None
+    chemins = [(i if isinstance(i, str) else i[0])[len(ajout):] for i in emp]
+    # 1) tout le mod est dans un seul dossier, qui a des voisins : on se limite a ce dossier
+    tetes = {ch.split("/")[0] for ch in chemins if "/" in ch}
+    if (c.genre == "dossier" or cv < 0.5) and len(tetes) == 1 and all("/" in ch for ch in chemins):
+        tete = tetes.pop() + "/"
+        r2 = racine + tete.lower()
+        sous = sum(1 for e in c.entrees_min if e.startswith(r2) and utile_pour_empreinte(e[len(r2):]))
+        if sous >= attendus:
+            racine, ajout, cv = r2, ajout + tete, min(1.0, attendus / sous)
+    if cv >= (0.5 if c.genre == "dossier" else 0.35):
+        return racine, ajout, cv, None
+    # le dossier ou l'archive porte le nom du paquet : c'est bien lui (reference incomplete)
+    if (racine.rstrip("/").split("/")[-1] if racine else c.chemin.stem.lower()) == paq["nom"].lower():
+        return racine, ajout, cv, None
+    # 2) fichiers en vrac : seulement ceux du mod, si on les connait tous ; sinon, mod non reconnu
+    if len(emp) != total:
+        return None
+    n = len(paq["empreinte"][0] if isinstance(emp[0], str) else emp[0][0]) - len(chemins[0])
+    base = racine
+    return base, ajout, cv, frozenset(base + (i if isinstance(i, str) else i[0])[n:].lower() for i in emp)
+
+
 def paquets_a_patcher(mod: dict) -> set[str]:
     """Paquets qui passent par un installateur TSLPatcher/HoloPatcher."""
     if mod.get("etapes"):
@@ -299,7 +333,10 @@ def reconnaitre(manifeste: dict, conteneurs: list[Conteneur], seuil: float = 0.6
                                                 for e in c.entrees_min) for f, t in paq["refus"]):
                     continue
                 if s >= seuil:
-                    cv = couverture(round(s * paq.get("total", len(paq["empreinte"]))), c, racine)
+                    iso = isoler(paq, c, s, racine, ajout)
+                    if iso is None:      # mod noye dans un dossier fourre-tout
+                        continue
+                    racine, ajout, cv, seulement = iso
                     # petite empreinte (fichiers souvent partages : 2da de base...) : le conteneur doit
                     # etre majoritairement explique par elle, sinon c'est un autre mod qui les embarque
                     exacte = (s == 1.0 and len(paq["empreinte"]) >= 3
@@ -308,7 +345,7 @@ def reconnaitre(manifeste: dict, conteneurs: list[Conteneur], seuil: float = 0.6
                         continue
                     prec = sum(1 for i in paq["empreinte"] if not isinstance(i, str) and i[1] is not None)
                     candidats.append(Correspondance(mod["ordre"], paq["nom"], c, racine, s, cv,
-                                                    n, len(paq["empreinte"]), ajout, prec))
+                                                    n, len(paq["empreinte"]), ajout, prec, seulement))
     # attribution gloutonne : meilleurs scores, puis conteneur le mieux explique, puis empreinte verifiee
     # a la taille pres (ex. memes noms de videos : les tailles exactes designent la bonne version), puis
     # empreintes longues
@@ -324,7 +361,8 @@ def reconnaitre(manifeste: dict, conteneurs: list[Conteneur], seuil: float = 0.6
         if cle in pris_paquet:
             continue
         # un meme conteneur peut porter plusieurs paquets (archives groupees), mais pas deux fois la meme racine
-        cr = (str(x.conteneur.chemin), x.racine)
+        # (sauf dans un dossier fourre-tout, ou chaque mod ne prend que ses propres fichiers)
+        cr = (str(x.conteneur.chemin), x.racine + (f"|{x.ordre}" if x.seulement and x.conteneur.genre == "dossier" else ""))
         if cr in pris_cont:
             continue
         # versions d'un meme mod en plusieurs langues : une archive ne sert qu'a une seule
@@ -358,7 +396,8 @@ def extraire(x: Correspondance, dest: Path):
     cible = dest / x.paquet / x.ajout if x.ajout else dest / x.paquet
     cible.mkdir(parents=True, exist_ok=True)
     c, rac = x.conteneur, x.racine
-    garder = [(e, e[len(rac):]) for e in c.entrees if e.lower().startswith(rac)]
+    garder = [(e, e[len(rac):]) for e in c.entrees if e.lower().startswith(rac)
+              and (x.seulement is None or e.lower() in x.seulement)]
     if c.genre == "fichier":
         shutil.copy2(c.chemin, dest / c.chemin.name)
         return

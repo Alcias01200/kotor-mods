@@ -18057,8 +18057,8 @@
    "titre_guide": "(ajout de la build)",
    "nom": "Crawl d'ouverture HD (dans la langue du jeu)",
    "nom_en": "HD opening crawl (in the game's language)",
-   "auteur": "Alcias01200 (crawl français : JCarter426 ; correction italienne : Salk)",
-   "auteur_en": "Alcias01200 (French crawl: JCarter426; Italian fix: Salk)",
+   "auteur": "Alcias01200 (correction italienne : Salk)",
+   "auteur_en": "Alcias01200 (Italian fix: Salk)",
    "liens": [
     "https://deadlystream.com/files/file/3218-kotor-2-opening-crawl-hd-remastered-en-fr-de-it-es/"
    ],
@@ -30201,6 +30201,70 @@
    "apres": "vous ai épargnée",
    "v103": "v1.0.3",
    "note": "accord au féminin, Sion à Kreia (18/12)"
+  },
+  {
+   "strref": 74109,
+   "langue": "fr",
+   "avant": "ennuirait",
+   "apres": "ennuierait",
+   "v105": "v1.0.5",
+   "note": "conditionnel d'ennuyer, coquille d'origine (Alcias01200, 18/12)"
+  },
+  {
+   "strref": 134244,
+   "langue": "fr",
+   "avant": "Nous' ?",
+   "apres": "'Nous' ?",
+   "v105": "v1.0.5",
+   "note": "apostrophe ouvrante perdue ; insécable pour ne pas corriger deux fois (Alcias01200, 18/12)"
+  },
+  {
+   "strref": 73689,
+   "langue": "fr",
+   "avant": "Autrefois' ?",
+   "apres": "'Autrefois' ?",
+   "v105": "v1.0.5",
+   "note": "apostrophe ouvrante perdue ; insécable pour ne pas corriger deux fois (Alcias01200, 18/12)"
+  },
+  {
+   "strref": 109492,
+   "langue": "fr",
+   "avant": "ennuira",
+   "apres": "ennuiera",
+   "v105": "v1.0.5",
+   "note": "futur d'ennuyer, coquille d'origine (Alcias01200, 18/12)"
+  },
+  {
+   "strref": 101160,
+   "langue": "fr",
+   "avant": "{:: One path, assuming she survives, will allow her to save her friends, but she shall be the weaker for it. ::}",
+   "apres": "::Il existe un chemin qui lui permettra de sauver ses amis, mais si elle survit, elle sera affaiblie.::",
+   "v105": "v1.0.5",
+   "note": "sous-titre resté en anglais entre accolades, donc invisible ; texte relevé sur la voix française (Alcias01200, 19/12)"
+  },
+  {
+   "strref": 101161,
+   "langue": "fr",
+   "avant": "{903903kreia007The Sith Assassins get up, and they begin to materialize off into the shadows.:: The other route will lead her directly to this place, through the ones that have hounded her steps through the beginning... and she shall have her vengeance. ::}",
+   "apres": "::L'autre chemin la mènera directement à cet endroit. Elle rencontrera ceux qui la traquent depuis le début... et elle pourra se venger.::",
+   "v105": "v1.0.5",
+   "note": "sous-titre resté en anglais entre accolades, donc invisible ; texte relevé sur la voix française (Alcias01200, 19/12)"
+  },
+  {
+   "strref": 101164,
+   "langue": "fr",
+   "avant": "{:: One path, assuming he survives, will allow him to save his friends, but he shall be the weaker for it. ::}",
+   "apres": "::Il existe un chemin qui lui permettra de sauver ses amis, mais s'il survit, il sera affaibli.::",
+   "v105": "v1.0.5",
+   "note": "sous-titre resté en anglais entre accolades, donc invisible ; texte relevé sur la voix française (Alcias01200, 19/12)"
+  },
+  {
+   "strref": 101165,
+   "langue": "fr",
+   "avant": "{903903kreia003The Sith Assassins get up, and they begin to materialize off into the shadows.:: The other route will lead him directly to this place, through the ones that have hounded his steps through the beginning... and he shall have his vengeance. ::}",
+   "apres": "::L'autre chemin le mènera directement à cet endroit. Il rencontrera ceux qui le traquent depuis le début... et il pourra se venger.::",
+   "v105": "v1.0.5",
+   "note": "sous-titre resté en anglais entre accolades, donc invisible ; texte relevé sur la voix française (Alcias01200, 19/12)"
   }
  ],
  "retouches_dlg": [],

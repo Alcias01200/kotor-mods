@@ -302,6 +302,8 @@ class Installateur:
             corr = self.reconnus.get(mod["ordre"], [])
             for x in corr:
                 note = "" if x.score >= 0.9 else f"  (version differente ? {x.trouves}/{x.attendus} fichiers)"
+                if x.seulement:
+                    note += f"  (dossier fourre-tout : {len(x.seulement)} fichier(s) du mod, le reste est ignore)"
                 self.log.info(f"   [{mod['ordre']}] {mod['nom'].replace('**', '')} <- {x.conteneur.chemin.name}{note}")
         for c in inconnus:
             self.log.info(f"   non reconnu (ignore) : {c.chemin.name}")

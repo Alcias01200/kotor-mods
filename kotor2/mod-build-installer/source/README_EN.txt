@@ -1,4 +1,4 @@
-﻿KOTOR 2 MOD BUILD INSTALLER - NEOCITIES BUILD - VERSION 1.0.4
+﻿KOTOR 2 MOD BUILD INSTALLER - NEOCITIES BUILD - VERSION 1.0.5
 
 READ THE GUIDE FIRST
 Reading the Neocities guide is strongly recommended:
@@ -83,8 +83,9 @@ An optional mod you have not downloaded is simply left out.
 
 STEPS
 1. Unzip this file and run Installateur_K2.exe.
-2. Point it to the game folder and to the folder where your downloads
-   arrive (your Downloads folder is fine).
+2. Choose the game folder and a folder only for the mod archives, for
+   example "KOTOR 2 Mods". Avoid your Downloads folder, which holds other
+   files.
 3. "Mods" page: the button at the bottom left opens the download pages
    10 at a time. Click a mod to read which file to take. Save the
    archives without opening them.
@@ -134,8 +135,7 @@ The build and its order come from the Neocities guide (KOTOR Community
 Portal), maintained by Snigaroo and JCarter426.
 3C-FD Patcher: J. TSLRCM: zbyl2, DarthStoney, Hassat Hunter and
 VarsityPuppet.
-Opening crawl: Alcias01200; French version by JCarter426, Italian
-correction by Salk.
+Opening crawl: Alcias01200; Italian correction by Salk.
 KOTOR 2 HD Cutscenes (optional): Alcias01200; TSLRCM videos by zbyl2,
 DarthStoney, Hassat Hunter and VarsityPuppet; Extended Enclave video by
 danil-ch and Darth Hayze.

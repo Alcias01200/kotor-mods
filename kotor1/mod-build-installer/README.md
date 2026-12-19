@@ -12,7 +12,7 @@ The installer sets up the mod build of the [Neocities guide](https://kotor.neoci
 
 ## Source code
 
-The program is written in Python 3.13 with a Tkinter interface. It relies on [PyKotor](https://github.com/OpenKotOR/PyKotor) (LGPL-3.0) and is packed with PyInstaller. The comments in the code are in French. This is the working copy: it can be slightly ahead of the published version 1.5.2. `installer_chargeur_perso.bat` prepares PyInstaller once, then `construire_exe.bat` builds the program.
+The program is written in Python 3.13 with a Tkinter interface. It relies on [PyKotor](https://github.com/OpenKotOR/PyKotor) (LGPL-3.0) and is packed with PyInstaller. The comments in the code are in French. This is the working copy: it can be slightly ahead of the published version 1.5.3. `installer_chargeur_perso.bat` prepares PyInstaller once, then `construire_exe.bat` builds the program.
 
 ## Credits
 

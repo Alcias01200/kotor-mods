@@ -1,4 +1,4 @@
-﻿KOTOR 2 MOD BUILD INSTALLER - NEOCITIES-BUILD - VERSION 1.0.4
+﻿KOTOR 2 MOD BUILD INSTALLER - NEOCITIES-BUILD - VERSION 1.0.5
 
 LESEN SIE ZUERST DEN GUIDE
 Es wird dringend empfohlen, den Neocities-Guide zu lesen:
@@ -99,8 +99,9 @@ weggelassen.
 
 SCHRITTE
 1. Entpacken Sie diese Datei und starten Sie Installateur_K2.exe.
-2. Geben Sie den Ordner des Spiels und den Ordner an, in dem Ihre
-   Downloads landen (Ihr Download-Ordner ist geeignet).
+2. Wählen Sie den Spielordner und einen Ordner nur für die Mod-Archive,
+   zum Beispiel "KOTOR 2 Mods". Vermeiden Sie Ihren Download-Ordner, in dem
+   noch andere Dateien liegen.
 3. Seite „Mods“: Die Schaltfläche unten links öffnet die Download-Seiten
    in Zehnergruppen. Klicken Sie auf einen Mod, um zu lesen, welche
    Datei Sie nehmen sollen. Speichern Sie die Archive, ohne sie zu
@@ -160,8 +161,7 @@ Der Build und seine Reihenfolge stammen aus dem Neocities-Guide (KOTOR
 Community Portal), betreut von Snigaroo und JCarter426.
 3C-FD Patcher: J. TSLRCM: zbyl2, DarthStoney, Hassat Hunter und
 VarsityPuppet.
-Lauftext am Anfang: Alcias01200; französische Fassung von JCarter426,
-italienische Korrektur von Salk.
+Lauftext am Anfang: Alcias01200; italienische Korrektur von Salk.
 KOTOR 2 HD Cutscenes (optional): Alcias01200; TSLRCM-Videos von zbyl2,
 DarthStoney, Hassat Hunter und VarsityPuppet; Extended-Enclave-Video von
 danil-ch und Darth Hayze.

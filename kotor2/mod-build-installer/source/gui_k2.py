@@ -79,7 +79,7 @@ class Fenetre(tk.Tk):
         self.m = A.charger_manifeste()
         self.analyse: A.Analyse | None = None
         self.var_jeu = tk.StringVar()
-        self.var_sources = tk.StringVar(value=str(Path.home() / "Downloads"))
+        self.var_sources = tk.StringVar()      # vide : le joueur choisit un dossier reserve aux archives
         self.choix_vars: dict[str, tk.StringVar] = {}
         self.facultatifs_vars: dict = {}
         self.options_vars: dict = {}
@@ -295,9 +295,11 @@ class Fenetre(tk.Tk):
         self.lbl_langue_jeu.avant = self.cadre.winfo_children()[-2]   # le cadre « Dossier du jeu »
         self.maj_langue_jeu()
         self.champ_dossier(self.cadre, T("Dossier des mods téléchargés", "Downloaded mods folder"), self.var_sources,
-                           T("Le dossier où se trouvent les archives des mods (.zip, .7z, .rar), compressées ou non. "
+                           T("Un dossier réservé aux archives des mods (.zip, .7z, .rar), par exemple « Mods KOTOR 2 » : "
+                             "créez-le, puis enregistrez-y vos téléchargements sans les décompresser. "
                              "Leur nom n'a pas d'importance : chaque mod est reconnu d'après son contenu.",
-                             "The folder that holds the mod archives (.zip, .7z, .rar), extracted or not. "
+                             "A folder only for the mod archives (.zip, .7z, .rar), for example \"KOTOR 2 Mods\": "
+                             "create it, then save your downloads there without unzipping them. "
                              "Their names do not matter: each mod is recognised from its content."))
         if not court:
             info = tk.Label(self.cadre, bg=FOND, fg=DISCRET, justify="left", wraplength=self.larg - 24,
@@ -460,6 +462,10 @@ class Fenetre(tk.Tk):
                 'To play in {v1}, change the language of the game first (on Steam: right-click the game > Properties > General > Language), wait for the update to finish, then run the analysis again.\n\n'
                 'Continue with the game in {v0}?',
                 v0=L.nom_langue(lg), v1=L.nom_langue(L.LANGUE)), icon="warning", default="no"):
+            return
+        if not self.var_sources.get().strip().strip('"'):      # vide au depart (remarque de Sith Holocron, 19/12/2026)
+            messagebox.showinfo(titre(), T("Indiquez d'abord le dossier réservé aux archives des mods.",
+                                           "First choose the folder reserved for the mod archives."))
             return
         src = Path(self.var_sources.get().strip().strip('"'))
         if not A.dossier_lisible(src):

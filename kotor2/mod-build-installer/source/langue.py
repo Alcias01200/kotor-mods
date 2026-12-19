@@ -115,6 +115,7 @@ _JOURNAL = [
     (r"^Analyse des telechargements : ", "Scanning downloads: "),
     (r"^(\s*)illisible : ", r"\1unreadable: "),
     (r"  \(version differente \? (\d+)/(\d+) fichiers\)", r"  (different version? \1/\2 files)"),
+    (r"  \(dossier fourre-tout : (\d+) fichier\(s\) du mod, le reste est ignore\)", r"  (mixed folder: \1 file(s) of this mod, the rest is ignored)"),
     (r"^(\s*)non reconnu \(ignore\) : ", r"\1not recognised (ignored): "),
     (r"^(\s*)paquet\(s\) non trouve\(s\) : ", r"\1package(s) not found: "),
     (r"^(\s*)traduction francaise : (\d+) fichier\(s\)", r"\1French translation: \2 file(s)"),

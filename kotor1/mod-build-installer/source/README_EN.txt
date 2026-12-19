@@ -1,4 +1,4 @@
-KOTOR 1 INSTALLER - NEOCITIES MOD BUILD - VERSION 1.5.2
+KOTOR 1 INSTALLER - NEOCITIES MOD BUILD - VERSION 1.5.3
 
 This installer sets up the KOTOR 1 mod build from the Neocities guide
 (https://kotor.neocities.org/modding/mod_builds/k1/full) in the guide's
