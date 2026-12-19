@@ -14,7 +14,9 @@ A new female face for the Exile, with its portrait and its fall to the dark side
 
 ## Installation
 
-Install it with HoloPatcher (not included), after your other face and appearance mods, then start a new game. The portrait is at the end of the list.
+Run `HoloPatcher.exe` (included) after installing your other face and appearance mods, select the game folder, then start a new game. The portrait is at the end of the list.
+
+**Do not copy the files from `tslpatchdata` into Override by hand**: you would erase what your other mods added, and the new face would not show up.
 
 ## Source
 
@@ -26,6 +28,7 @@ The `source` folder holds the scripts that shaped the head, painted the textures
 - Idea, choices and in-game testing: Alcias01200.
 - Modelling, texture painting and scripts: made with Claude (Anthropic AI).
 - Portraits and part of the textures: Z-Image Turbo (Tongyi-MAI), an image generation AI.
+- HoloPatcher (included): NickHugi / th3w1zard1 (LGPL-3.0), [source code](https://github.com/OpenKotOR/PyKotor).
 
 ## En français
 
