@@ -4,7 +4,7 @@
 
 Mods, traductions et installateurs pour **Star Wars: Knights of the Old Republic** 1 et 2. Ce dépôt réunit en un seul endroit ce que je publie sur [Deadly Stream](https://deadlystream.com/profile/88570-alcias01200/) : une page par mod, ses crédits et les scripts qui ont servi à le faire.
 
-![La nouvelle Exilée, en jeu](kotor2/new-exile/images/peragus.jpg)
+![La nouvelle Exilée, en jeu](kotor2/new-exile/images/khoonda.jpg)
 
 ## KOTOR 2
 
