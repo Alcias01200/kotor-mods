@@ -1,4 +1,4 @@
-KOTOR 1 INSTALLER - NEOCITIES MOD BUILD - VERSION 1.5.3
+KOTOR 1 INSTALLER - NEOCITIES MOD BUILD - VERSION 1.5.4
 
 This installer sets up the KOTOR 1 mod build from the Neocities guide
 (https://kotor.neocities.org/modding/mod_builds/k1/full) in the guide's
@@ -74,8 +74,9 @@ unticked by default.
 
 STEPS
 1. Unzip this .zip and run Installateur_K1.exe.
-2. Choose the game folder and the folder where your downloads arrive
-   (your Downloads folder is fine).
+2. Choose the game folder and a folder only for the mod archives, for
+   example "KOTOR 1 Mods". Avoid your Downloads folder, which holds other
+   files.
 3. "Mods" page: the "Open the download pages" button opens the pages
    10 at a time. Click a mod to read which file to take. Don't unzip
    anything: leave the archives as they are.
