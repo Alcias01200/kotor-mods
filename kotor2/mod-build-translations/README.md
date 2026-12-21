@@ -10,7 +10,7 @@ Take only the file for your game's language, and leave the .zip as it is if you 
 |---|---|---|
 | French | `TradFR_KOTOR2_v1.0.5.zip` | Played and checked in game |
 | German | `TradDE_KOTOR2_v0.9.zip` | Preview, native readers wanted |
-| Spanish | `TradES_KOTOR2_v0.9.1.zip` | Preview, native readers wanted |
+| Spanish | `TradES_KOTOR2_v1.0.zip` | Proofread by plampa, a Spanish-speaking player |
 | Italian | `TradIT_KOTOR2_v0.9.zip` | Preview, native readers wanted |
 
 The packs do not replace any mod: you still download every mod from its author's page. If a line sounds wrong, quote it in an issue and say what you would write instead.
@@ -28,10 +28,10 @@ To rebuild the pack: put the `.bat` file, the `outil` folder and the `mods` fold
 
 - All the mods belong to their authors, as listed on the Neocities guide.
 - Special thanks to Leilukin for the Remote Tells Influence patch, and to the TSLRCM team.
-- Translations: Alcias01200, with the help of Claude (Anthropic AI).
+- Translations: Alcias01200, with the help of Claude (Anthropic AI). Spanish proofreading: plampa.
 
 ## En français
 
-Traductions des mods de la build en français, allemand, espagnol et italien. Le pack français a été joué et vérifié en jeu ; les trois autres attendent des relecteurs dont c'est la langue maternelle.
+Traductions des mods de la build en français, allemand, espagnol et italien. Le pack français a été joué et vérifié en jeu ; le pack espagnol a été relu par plampa, un joueur hispanophone ; l'allemand et l'italien attendent des relecteurs dont c'est la langue maternelle.
 
 *[Back to the list](../../README.md)*
