@@ -1,4 +1,4 @@
-﻿KOTOR 2 MOD BUILD INSTALLER - NEOCITIES BUILD - VERSION 1.0.6
+﻿KOTOR 2 MOD BUILD INSTALLER - NEOCITIES BUILD - VERSION 1.0.7
 
 READ THE GUIDE FIRST
 Reading the Neocities guide is strongly recommended:
@@ -42,9 +42,10 @@ The installer reads your game's language from dialog.tlk:
 - French game: the French pack is added (translated mods, typos of the
   game text fixed, French opening crawl, optional French lip sync);
 - German, Italian or Spanish game: the pack for your language is added
-  (translated mods, opening crawl in your language). These packs are
-  PREVIEWS (v0.9): translated with the help of AI, they have not been
-  reviewed by native speakers yet;
+  (translated mods, opening crawl in your language). The Spanish pack
+  (v1.0) has been reviewed by plampa, a Spanish speaker. The
+  German and Italian packs are PREVIEWS (v0.9): translated with the help
+  of AI, they have not been reviewed by native speakers yet;
 - English game: the mods are installed as their authors made them.
 TSLRCM is installed in your game's language, with no question to answer.
 The installer window is available in English, French, German, Spanish
@@ -78,7 +79,11 @@ The "Choices" page describes each of them; untick those you don't want:
 - HD opening crawl, ticked by default: if the file you downloaded is not
   in your game's language, the installer asks you to confirm;
 - Invisible Headgear, unticked by default: masks, visors and goggles
-  stay equipped but are no longer shown.
+  stay equipped but are no longer shown;
+- New Exile (Alcias01200), unticked by default: an extra female face and
+  its portrait, at the end of the list on the character creation screen.
+  No face is replaced. The "Choices" page shows the portrait; click it to
+  enlarge it.
 An optional mod you have not downloaded is simply left out.
 
 STEPS
@@ -88,7 +93,9 @@ STEPS
    files.
 3. "Mods" page: the button at the bottom left opens the download pages
    10 at a time. Click a mod to read which file to take. Save the
-   archives without opening them.
+   archives without opening them. If your browser put them in Downloads,
+   click "Collect my downloads": the installer looks there for the
+   archives of the build and, if you agree, moves them to the mod folder.
 4. Click "Scan again", then move on to the next 10, until every mod is
    "found". You can close the installer and resume later: the archives
    already downloaded will be recognised.
@@ -117,6 +124,9 @@ GOOD TO KNOW
   not known. If you have an AMD card, start the game without mods first:
   if it does not run properly, the build will not fix it. Feedback is
   welcome, with your card model and driver version.
+- Graphics: anti-aliasing and anisotropic filtering are set in the game's
+  options. If you change nothing in 3C-FD's ini settings, those of your
+  graphics card apply (seen with an Nvidia card).
 - A file downloaded twice ("(1)" in its name) is harmless: the installer
   keeps only one.
 - The installer adds a few fixes of its own, applied at the end and
@@ -145,4 +155,5 @@ Installer and French, German, Italian and Spanish language packs:
 Alcias01200, made with the help of Claude (Anthropic AI).
 Background image: designed by Alcias01200, generated with Microsoft
 Designer and Google Gemini (AI), upscaled with Real-ESRGAN.
+Spanish pack review: plampa.
 Installer testing and review: The_Chaser_One and PoopaPapaPalpatine.

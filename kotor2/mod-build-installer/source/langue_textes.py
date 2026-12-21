@@ -473,3 +473,71 @@ TEXTES['it'][_PLACE] = ("Potrebbe non esserci abbastanza spazio sul disco {v0}: 
                         "Se il disco si riempie, l'installazione resterà incompleta e dovrai ripartire da un gioco pulito. Libera spazio, poi fai di nuovo clic su «Installa».\n\n"
                         "Continuare comunque?")
 TEXTES['it'].update({"Free space: ": "Spazio libero: ", "{v0} GB on {v1}": "{v0} GB su {v1}"})
+for _l, _t in (("de", "Zum Vergrößern klicken"), ("es", "Haga clic para ampliar"), ("it", "Fai clic per ingrandire")):
+    TEXTES[_l]["Click to enlarge"] = _t
+
+# v1.0.7 : versions des mods
+_VERSIONS = ("⚠ old version", "Version {v0} is available.",
+             "version {v0} found, version {v1} is available. Double-click to open its page.",
+             "Newer versions to download: {v0}. Put them in the folder, then click \"Scan again\". "
+             "You can also go on with the versions you have.",
+             "Older versions, ignored ({v0}): ")
+TEXTES["de"].update(zip(_VERSIONS, (
+    "⚠ alte Version", "Version {v0} ist verfügbar.",
+    "Version {v0} gefunden, Version {v1} ist verfügbar. Doppelklicken Sie, um die Seite zu öffnen.",
+    "Neuere Versionen zum Herunterladen: {v0}. Legen Sie sie in den Ordner und klicken Sie dann auf „Erneut analysieren“. "
+    "Sie können auch mit Ihren Versionen fortfahren.",
+    "Ältere Versionen, ignoriert ({v0}): ")))
+TEXTES["es"].update(zip(_VERSIONS, (
+    "⚠ versión antigua", "La versión {v0} está disponible.",
+    "se ha encontrado la versión {v0}; la {v1} está disponible. Haga doble clic para abrir su página.",
+    "Versiones más recientes por descargar: {v0}. Colóquelas en la carpeta y haga clic en «Volver a analizar». "
+    "También puede continuar con sus versiones.",
+    "Versiones más antiguas, ignoradas ({v0}): ")))
+TEXTES["it"].update(zip(_VERSIONS, (
+    "⚠ versione vecchia", "La versione {v0} è disponibile.",
+    "trovata la versione {v0}, è disponibile la {v1}. Fai doppio clic per aprire la sua pagina.",
+    "Versioni più recenti da scaricare: {v0}. Mettile nella cartella, poi fai clic su «Analizza di nuovo». "
+    "Puoi anche continuare con le tue versioni.",
+    "Versioni più vecchie, ignorate ({v0}): ")))
+
+# v1.0.7 : recuperer les archives du dossier Telechargements
+_RECUP = ("not enough space on drive {v0}", "incomplete copy", "The search failed:\n",
+          "No new archive of the build in {v0}.", "… and {v0} more",
+          "Archives of the build found in your downloads: {v0}\n\n{v1}\n\nMove them to {v2}?\n\nYour other files will not be touched.",
+          "Moving the archives…",
+          "Do not close the installer. From one drive to another, large archives take a few minutes.",
+          "These archives could not be moved (they are still in your downloads):",
+          "Searching your downloads…",
+          "Only the archives of the build's mods are searched for. Nothing is moved without your agreement.",
+          "Collect my downloads")
+TEXTES["de"].update(zip(_RECUP, (
+    "nicht genug Speicherplatz auf Laufwerk {v0}", "unvollständige Kopie", "Die Suche ist fehlgeschlagen:\n",
+    "Kein neues Archiv des Builds in {v0}.", "… und {v0} weitere",
+    "Archive des Builds in Ihren Downloads gefunden: {v0}\n\n{v1}\n\nNach {v2} verschieben?\n\nIhre anderen Dateien werden nicht angerührt.",
+    "Archive werden verschoben…",
+    "Schließen Sie das Installationsprogramm nicht. Von einem Laufwerk zum anderen dauern große Archive einige Minuten.",
+    "Diese Archive konnten nicht verschoben werden (sie sind noch in Ihren Downloads):",
+    "Ihre Downloads werden durchsucht…",
+    "Es wird nur nach den Archiven der Mods des Builds gesucht. Ohne Ihre Zustimmung wird nichts verschoben.",
+    "Meine Downloads übernehmen")))
+TEXTES["es"].update(zip(_RECUP, (
+    "no hay espacio suficiente en el disco {v0}", "copia incompleta", "La búsqueda ha fallado:\n",
+    "No hay ningún archivo nuevo de la build en {v0}.", "… y {v0} más",
+    "Archivos de la build encontrados en sus descargas: {v0}\n\n{v1}\n\n¿Moverlos a {v2}?\n\nSus demás archivos no se tocarán.",
+    "Moviendo los archivos…",
+    "No cierre el instalador. De un disco a otro, los archivos grandes tardan unos minutos.",
+    "Estos archivos no se han podido mover (siguen en sus descargas):",
+    "Buscando en sus descargas…",
+    "Solo se buscan los archivos de los mods de la build. No se mueve nada sin su consentimiento.",
+    "Recuperar mis descargas")))
+TEXTES["it"].update(zip(_RECUP, (
+    "spazio insufficiente sul disco {v0}", "copia incompleta", "La ricerca non è riuscita:\n",
+    "Nessun nuovo archivio della build in {v0}.", "… e altri {v0}",
+    "Archivi della build trovati nei tuoi download: {v0}\n\n{v1}\n\nSpostarli in {v2}?\n\nGli altri tuoi file non verranno toccati.",
+    "Spostamento degli archivi…",
+    "Non chiudere l'installer. Da un disco all'altro, gli archivi grandi richiedono qualche minuto.",
+    "Questi archivi non sono stati spostati (sono ancora nei tuoi download):",
+    "Ricerca nei tuoi download…",
+    "Vengono cercati solo gli archivi dei mod della build. Nulla viene spostato senza il tuo consenso.",
+    "Recupera i miei download")))

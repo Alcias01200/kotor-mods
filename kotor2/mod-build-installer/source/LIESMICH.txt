@@ -1,4 +1,4 @@
-﻿KOTOR 2 MOD BUILD INSTALLER - NEOCITIES-BUILD - VERSION 1.0.6
+﻿KOTOR 2 MOD BUILD INSTALLER - NEOCITIES-BUILD - VERSION 1.0.7
 
 LESEN SIE ZUERST DEN GUIDE
 Es wird dringend empfohlen, den Neocities-Guide zu lesen:
@@ -48,8 +48,10 @@ SPRACHE DES SPIELS
 Das Installationsprogramm liest die Sprache Ihres Spiels aus dialog.tlk:
 - Deutsches, italienisches oder spanisches Spiel: Das Paket Ihrer
   Sprache wird hinzugefügt (übersetzte Mods, Lauftext am Anfang in Ihrer
-  Sprache). Diese Pakete sind VORABVERSIONEN (v0.9): Sie wurden mit
-  Hilfe von KI übersetzt und noch nicht von Muttersprachlern geprüft;
+  Sprache). Das spanische Paket (v1.0) wurde von plampa
+  (spanischsprachig) geprüft. Das deutsche und das italienische
+  Paket sind VORABVERSIONEN (v0.9): Sie wurden mit Hilfe von KI übersetzt
+  und noch nicht von Muttersprachlern geprüft;
 - Französisches Spiel: Das französische Paket wird hinzugefügt
   (übersetzte Mods, korrigierte Tippfehler im Spieltext, französischer
   Lauftext, optionale französische Lippensynchronisation);
@@ -93,7 +95,11 @@ bei denen, die Sie nicht möchten:
   Installationsprogramm nach;
 - Unsichtbare Kopfbedeckungen (Invisible Headgear), standardmäßig nicht
   angekreuzt: Masken, Visiere und Brillen bleiben ausgerüstet, werden
-  aber nicht mehr angezeigt.
+  aber nicht mehr angezeigt;
+- Neue Verbannte (Alcias01200), standardmäßig nicht angekreuzt: ein
+  zusätzliches weibliches Gesicht mit Porträt, am Ende der Liste bei der
+  Charaktererstellung. Es wird kein Gesicht ersetzt. Die Seite „Auswahl“
+  zeigt das Porträt; klicken Sie darauf, um es zu vergrößern.
 Ein optionaler Mod, den Sie nicht heruntergeladen haben, wird einfach
 weggelassen.
 
@@ -105,7 +111,10 @@ SCHRITTE
 3. Seite „Mods“: Die Schaltfläche unten links öffnet die Download-Seiten
    in Zehnergruppen. Klicken Sie auf einen Mod, um zu lesen, welche
    Datei Sie nehmen sollen. Speichern Sie die Archive, ohne sie zu
-   öffnen.
+   öffnen. Hat Ihr Browser sie im Download-Ordner abgelegt, klicken Sie
+   auf „Meine Downloads übernehmen“: Das Installationsprogramm sucht dort
+   die Archive des Builds und verschiebt sie mit Ihrer Zustimmung in den
+   Mod-Ordner.
 4. Klicken Sie auf „Erneut analysieren“ und fahren Sie dann mit den
    nächsten 10 fort, bis alle Mods „gefunden“ sind. Sie können das
    Installationsprogramm schließen und später weitermachen: Die bereits
@@ -141,6 +150,10 @@ GUT ZU WISSEN
   Wenn Sie eine AMD-Karte haben, starten Sie das Spiel zuerst ohne Mods:
   Läuft es nicht richtig, wird der Build daran nichts ändern.
   Rückmeldungen sind willkommen, mit Kartenmodell und Treiberversion.
+- Grafik: Kantenglättung und anisotrope Filterung stellen Sie in den
+  Optionen des Spiels ein. Wenn Sie in den ini-Einstellungen von 3C-FD
+  nichts ändern, gelten die Ihrer Grafikkarte (mit einer Nvidia-Karte
+  festgestellt).
 - Eine doppelt heruntergeladene Datei („(1)“ im Namen) ist harmlos: Das
   Installationsprogramm behält nur eine.
 - Das Installationsprogramm fügt einige eigene Korrekturen hinzu, die am
@@ -172,6 +185,7 @@ spanisches Sprachpaket: Alcias01200, erstellt mit Hilfe von Claude (KI
 von Anthropic).
 Hintergrundbild: entworfen von Alcias01200, erzeugt mit Microsoft
 Designer und Google Gemini (KI), hochskaliert mit Real-ESRGAN.
+Prüfung des spanischen Pakets: plampa.
 Tests und Prüfung des Installationsprogramms: The_Chaser_One und
 PoopaPapaPalpatine.
 

@@ -1,4 +1,4 @@
-﻿INSTALLATEUR KOTOR 2 - BUILD NEOCITIES - VERSION 1.0.6
+﻿INSTALLATEUR KOTOR 2 - BUILD NEOCITIES - VERSION 1.0.7
 
 LISEZ D'ABORD LE GUIDE
 Il est fortement conseillé de lire le guide Neocities :
@@ -47,9 +47,11 @@ L'installateur lit la langue de votre jeu dans dialog.tlk :
   du texte du jeu corrigées, crawl d'ouverture en français,
   synchronisation labiale française en option) ;
 - jeu en allemand, en italien ou en espagnol : le pack de votre langue
-  s'ajoute (mods traduits, crawl d'ouverture dans votre langue). Ces
-  packs sont des PRÉVERSIONS (v0.9) : traduits avec l'aide de l'IA, ils
-  n'ont pas encore été relus par des personnes dont c'est la langue ;
+  s'ajoute (mods traduits, crawl d'ouverture dans votre langue). Le pack
+  espagnol (v1.0) a été relu par plampa, de langue espagnole. Les packs
+  allemand et italien sont des PRÉVERSIONS (v0.9) : traduits avec l'aide
+  de l'IA, ils n'ont pas encore été relus par des personnes dont c'est la
+  langue ;
 - jeu en anglais : les mods sont installés tels que leurs auteurs les ont
   faits.
 TSLRCM est installé dans la langue de votre jeu, sans question à laquelle
@@ -88,7 +90,11 @@ pas :
   n'est pas dans la langue du jeu, l'installateur vous demande
   confirmation ;
 - Masques invisibles (Invisible Headgear), décoché par défaut : masques,
-  visières et lunettes restent équipés mais ne s'affichent plus.
+  visières et lunettes restent équipés mais ne s'affichent plus ;
+- Nouvelle Exilée (Alcias01200), décochée par défaut : un visage féminin
+  et son portrait en plus, à la fin de la liste, à la création du
+  personnage. Aucun visage n'est remplacé. La page « Choix » montre le
+  portrait ; cliquez dessus pour l'agrandir.
 Un mod facultatif que vous n'avez pas téléchargé est simplement laissé de
 côté.
 
@@ -99,7 +105,10 @@ côté.
    où se trouvent d'autres fichiers.
 3. Page « Mods » : le bouton en bas à gauche ouvre les pages de
    téléchargement 10 par 10. Cliquez sur un mod pour lire quel fichier
-   prendre. Enregistrez les archives sans les ouvrir.
+   prendre. Enregistrez les archives sans les ouvrir. Si votre navigateur
+   les a mises dans Téléchargements, cliquez sur « Récupérer mes
+   téléchargements » : l'installateur y cherche les archives de la build
+   et, avec votre accord, les déplace dans le dossier des mods.
 4. Cliquez sur « Réanalyser », puis passez aux 10 suivantes, jusqu'à ce
    que tous les mods soient « trouvés ». Vous pouvez fermer l'installateur
    et reprendre plus tard : les archives déjà téléchargées seront
@@ -130,6 +139,10 @@ BON À SAVOIR
   le jeu sans mod : s'il fonctionne mal, la build n'y changera rien. Vos
   retours sont les bienvenus, avec le modèle de la carte et la version
   du pilote.
+- Graphismes : l'anticrénelage et le filtrage anisotrope se règlent dans
+  les options du jeu. Si vous ne changez rien dans les réglages ini de
+  3C-FD, ce sont ceux de votre carte graphique qui s'appliquent (constaté
+  avec une carte Nvidia).
 - Un fichier téléchargé deux fois (« (1) » dans le nom) est sans danger :
   l'installateur n'en garde qu'un.
 - L'installateur ajoute quelques corrections à lui, appliquées à la fin
@@ -158,5 +171,6 @@ Installateur et packs de langue français, allemand, italien et espagnol :
 Alcias01200, réalisés avec l'aide de Claude (IA d'Anthropic).
 Image de fond : conçue par Alcias01200, générée avec Microsoft Designer
 et Google Gemini (IA), agrandie avec Real-ESRGAN.
+Relecture du pack espagnol : plampa.
 Tests et relecture de l'installateur : The_Chaser_One et
 PoopaPapaPalpatine.

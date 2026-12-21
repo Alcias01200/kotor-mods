@@ -69,6 +69,7 @@ copy /y "donnees\manifeste_k2.json" "Installateur_K2\donnees\" >nul
 copy /y "donnees\tslrcm_k2.json" "Installateur_K2\donnees\" >nul
 copy /y "donnees\cleanlist_k2.txt" "Installateur_K2\donnees\" >nul
 copy /y "donnees\fond_installateur_k2.jpg" "Installateur_K2\donnees\" >nul
+copy /y "donnees\vignette_nouvelle_exilee.jpg" "Installateur_K2\donnees\" >nul
 rem comme pour K1 depuis la v1.4, les packs de traduction des mods (TradFR, TradDE...) ne sont plus
 rem integres : le joueur les telecharge sur leur page Deadly Stream, comme les autres mods
 rem notices (a ecrire)
@@ -77,7 +78,7 @@ if exist "README_EN.txt" copy /y "README_EN.txt" "Installateur_K2\" >nul
 if exist "LIESMICH.txt" copy /y "LIESMICH.txt" "Installateur_K2\" >nul
 if exist "LEGGIMI.txt" copy /y "LEGGIMI.txt" "Installateur_K2\" >nul
 if exist "LEEME.txt" copy /y "LEEME.txt" "Installateur_K2\" >nul
-for %%F in (manifeste_k2.json tslrcm_k2.json cleanlist_k2.txt fond_installateur_k2.jpg) do (
+for %%F in (manifeste_k2.json tslrcm_k2.json cleanlist_k2.txt fond_installateur_k2.jpg vignette_nouvelle_exilee.jpg) do (
     if not exist "Installateur_K2\donnees\%%F" (
         echo ERREUR : %%F non copie a cote de l'installateur.
         goto :echec

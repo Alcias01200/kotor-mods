@@ -10,6 +10,7 @@ The installer sets up the mod build of the [Neocities guide](https://kotor.neoci
 
 - Choices preselected as in the guide, and every option can be changed.
 - Mod dialogue that also works for a female Exile, in every language.
+- Optional extras, such as [New Exile](../new-exile), an extra female face for the Exile.
 - Interface in English, French, German, Italian and Spanish.
 - Every replaced file is backed up, and a full log is written in the game folder.
 
@@ -24,6 +25,7 @@ The program is written in Python 3.13 with a Tkinter interface. It relies on [Py
 - Guide and build order: Snigaroo and JCarter426 (KOTOR Community Portal).
 - TSLRCM: zbyl2, DarthStoney, Hassat Hunter and VarsityPuppet. 3C-FD Patcher: J.
 - Tools: HoloPatcher / PyKotor (th3w1zard1, LGPL-3.0), TSLPatcher (stoffe, Fair Strides).
+- Spanish translation pack review: plampa.
 - Testing and review: The_Chaser_One and PoopaPapaPalpatine.
 - Installer by Alcias01200, made with the help of Claude (Anthropic AI). Background image designed by Alcias01200, generated with Microsoft Designer and Google Gemini (AI), upscaled with Real-ESRGAN.
 

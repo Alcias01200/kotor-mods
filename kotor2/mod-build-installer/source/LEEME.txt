@@ -1,4 +1,4 @@
-﻿KOTOR 2 MOD BUILD INSTALLER - BUILD NEOCITIES - VERSIÓN 1.0.6
+﻿KOTOR 2 MOD BUILD INSTALLER - BUILD NEOCITIES - VERSIÓN 1.0.7
 
 LEE PRIMERO LA GUÍA
 Se recomienda encarecidamente leer la guía Neocities:
@@ -42,9 +42,10 @@ ANTES DE EMPEZAR
 IDIOMA DEL JUEGO
 El instalador lee el idioma de tu juego en dialog.tlk:
 - Juego en español, alemán o italiano: se añade el paquete de tu idioma
-  (mods traducidos, texto de apertura en tu idioma). Estos paquetes son
-  VERSIONES PRELIMINARES (v0.9): traducidos con ayuda de IA, todavía no
-  los han revisado hablantes nativos;
+  (mods traducidos, texto de apertura en tu idioma). El paquete español
+  (v1.0) lo ha revisado plampa, de habla hispana. Los paquetes
+  alemán e italiano son VERSIONES PRELIMINARES (v0.9): traducidos con
+  ayuda de IA, todavía no los han revisado hablantes nativos;
 - Juego en francés: se añade el paquete francés (mods traducidos,
   erratas del texto del juego corregidas, texto de apertura en francés,
   sincronización labial francesa opcional);
@@ -83,7 +84,11 @@ La página «Opciones» describe cada uno; desmarca los que no quieras:
 - Texto de apertura en HD, marcado por defecto: si el archivo descargado
   no está en el idioma del juego, el instalador te pide confirmación;
 - Máscaras invisibles (Invisible Headgear), desmarcado por defecto:
-  máscaras, viseras y gafas siguen equipadas pero ya no se ven.
+  máscaras, viseras y gafas siguen equipadas pero ya no se ven;
+- Nueva Exiliada (Alcias01200), desmarcada por defecto: un rostro femenino
+  adicional con su retrato, al final de la lista en la creación del
+  personaje. No se sustituye ningún rostro. La página de opciones muestra
+  el retrato; haz clic en él para ampliarlo.
 Un mod opcional que no hayas descargado simplemente se omite.
 
 PASOS
@@ -93,7 +98,10 @@ PASOS
    hay otros archivos.
 3. Página «Mods»: el botón de abajo a la izquierda abre las páginas de
    descarga de 10 en 10. Haz clic en un mod para leer qué archivo coger.
-   Guarda los archivos sin abrirlos.
+   Guarda los archivos sin abrirlos. Si tu navegador los ha puesto en
+   Descargas, pulsa «Recuperar mis descargas»: el instalador busca allí
+   los archivos de la build y, si estás de acuerdo, los mueve a la
+   carpeta de los mods.
 4. Pulsa «Volver a analizar» y pasa a los 10 siguientes, hasta que todos
    los mods estén «encontrados». Puedes cerrar el instalador y seguir
    más tarde: los archivos ya descargados se reconocerán.
@@ -123,6 +131,10 @@ CONVIENE SABER
   primero el juego sin mods: si no funciona bien, la build no lo
   arreglará. Tus comentarios son bienvenidos, con el modelo de la
   tarjeta y la versión del controlador.
+- Gráficos: el suavizado de bordes y el filtrado anisotrópico se ajustan
+  en las opciones del juego. Si no cambias nada en los ajustes ini de
+  3C-FD, se aplican los de tu tarjeta gráfica (comprobado con una tarjeta
+  Nvidia).
 - Un archivo descargado dos veces («(1)» en el nombre) no causa
   problemas: el instalador conserva solo uno.
 - El instalador añade algunas correcciones propias, aplicadas al final y
@@ -151,6 +163,7 @@ Instalador y paquetes de traducción francés, alemán, italiano y español:
 Alcias01200, hechos con ayuda de Claude (IA de Anthropic).
 Imagen de fondo: diseñada por Alcias01200, generada con Microsoft
 Designer y Google Gemini (IA), ampliada con Real-ESRGAN.
+Revisión del paquete español: plampa.
 Pruebas y revisión del instalador: The_Chaser_One y PoopaPapaPalpatine.
 
 Nota: esta guía en español se ha traducido con ayuda de IA. En caso de

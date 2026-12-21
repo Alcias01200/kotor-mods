@@ -1,4 +1,4 @@
-﻿KOTOR 2 MOD BUILD INSTALLER - BUILD NEOCITIES - VERSIONE 1.0.6
+﻿KOTOR 2 MOD BUILD INSTALLER - BUILD NEOCITIES - VERSIONE 1.0.7
 
 LEGGI PRIMA LA GUIDA
 È vivamente consigliato leggere la guida Neocities:
@@ -42,8 +42,10 @@ LINGUA DEL GIOCO
 L'installer legge la lingua del gioco da dialog.tlk:
 - Gioco in italiano, tedesco o spagnolo: viene aggiunto il pacchetto
   della tua lingua (mod tradotti, testo d'apertura nella tua lingua).
-  Questi pacchetti sono ANTEPRIME (v0.9): tradotti con l'aiuto dell'IA,
-  non sono ancora stati riletti da madrelingua;
+  Il pacchetto spagnolo (v1.0) è stato riletto da plampa, di lingua
+  spagnola. I pacchetti tedesco e italiano sono ANTEPRIME (v0.9):
+  tradotti con l'aiuto dell'IA, non sono ancora stati riletti da
+  madrelingua;
 - Gioco in francese: viene aggiunto il pacchetto francese (mod tradotti,
   refusi del testo del gioco corretti, testo d'apertura in francese,
   sincronizzazione labiale francese facoltativa);
@@ -85,7 +87,12 @@ non vuoi:
   conferma;
 - Maschere invisibili (Invisible Headgear), non selezionato per
   impostazione predefinita: maschere, visori e occhiali restano
-  equipaggiati ma non si vedono più.
+  equipaggiati ma non si vedono più;
+- Nuova Esule (Alcias01200), non selezionata per impostazione
+  predefinita: un volto femminile in più con il suo ritratto, alla fine
+  dell'elenco nella creazione del personaggio. Nessun volto viene
+  sostituito. La pagina delle scelte mostra il ritratto; fai clic per
+  ingrandirlo.
 Un mod facoltativo che non hai scaricato viene semplicemente
 tralasciato.
 
@@ -96,7 +103,10 @@ PASSAGGI
    sono altri file.
 3. Pagina «Mod»: il pulsante in basso a sinistra apre le pagine di
    download 10 alla volta. Clicca su un mod per leggere quale file
-   prendere. Salva gli archivi senza aprirli.
+   prendere. Salva gli archivi senza aprirli. Se il browser li ha messi in
+   Download, clicca su «Recupera i miei download»: l'installer vi cerca
+   gli archivi della build e, con il tuo consenso, li sposta nella
+   cartella dei mod.
 4. Clicca su «Analizza di nuovo», poi passa ai 10 successivi, finché
    tutti i mod sono «trovati». Puoi chiudere l'installer e riprendere
    più tardi: gli archivi già scaricati verranno riconosciuti.
@@ -127,6 +137,10 @@ BUONO A SAPERSI
   gioco senza mod: se non funziona bene, la build non risolverà il
   problema. I commenti sono benvenuti, con il modello della scheda e la
   versione del driver.
+- Grafica: l'antialiasing e il filtro anisotropico si regolano nelle
+  opzioni del gioco. Se non cambi nulla nelle impostazioni ini di 3C-FD,
+  valgono quelle della tua scheda grafica (constatato con una scheda
+  Nvidia).
 - Un file scaricato due volte («(1)» nel nome) non crea problemi:
   l'installer ne tiene uno solo.
 - L'installer aggiunge alcune correzioni proprie, applicate alla fine ed
@@ -157,6 +171,7 @@ spagnolo: Alcias01200, realizzati con l'aiuto di Claude (IA di
 Anthropic).
 Immagine di sfondo: ideata da Alcias01200, generata con Microsoft
 Designer e Google Gemini (IA), ingrandita con Real-ESRGAN.
+Revisione del pacchetto spagnolo: plampa.
 Test e revisione dell'installatore: The_Chaser_One e PoopaPapaPalpatine.
 
 Nota: questa guida italiana è stata tradotta con l'aiuto dell'IA. In

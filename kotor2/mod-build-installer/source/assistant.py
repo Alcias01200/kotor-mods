@@ -2,6 +2,7 @@
 etat de chaque mod et options proposees au joueur. Testable sans fenetre."""
 from __future__ import annotations
 
+import fnmatch
 import re
 import json
 import sys
@@ -33,7 +34,7 @@ def charger_manifeste() -> dict:
 
 def _cle_version(p: Path):
     # tri par numero de version (v0.9.1 apres v0.9, v1.1.10 apres v1.1.9), pas par ordre alphabetique
-    return [int(x) if x.isdigit() else x.lower() for x in re.split(r"(\d+)", p.stem)]
+    return [int(x) if x.isdigit() else x for x in re.split(r"(\d+)", J.nom_normal(p.stem))]
 
 
 def patch_traduction(motif: str = "TradFR_KOTOR2_v*.zip", *dossiers: Path) -> Path | None:
@@ -45,10 +46,21 @@ def patch_traduction(motif: str = "TradFR_KOTOR2_v*.zip", *dossiers: Path) -> Pa
     for d in (*dossiers, dossier_base() / "donnees", dossier_base()):
         try:
             if d and d.is_dir():
-                trouves += [p for p in d.glob(motif) if p.is_file()]
+                # v1.0.7 : Nexus remplace les tirets bas par des espaces (« TradDE KOTOR2 V0.9….zip »)
+                trouves += [p for p in d.iterdir() if fnmatch.fnmatchcase(J.nom_normal(p.name), J.nom_normal(motif))
+                            and p.is_file()]
         except OSError:
             pass
     return max(trouves, key=_cle_version) if trouves else None
+
+
+def version_perimee(nom: str, derniere: str | None) -> tuple[str, str] | None:
+    """(version trouvee, derniere version connue) si l'archive est plus ancienne. « derniere » vient du manifeste
+    (« derniere_version ») : l'installateur ne va pas sur Internet, il connait les versions sorties avant lui."""
+    if not derniere:
+        return None
+    v = J.famille_version(nom)[1]
+    return (J.version_texte(nom), derniere) if v and v < J.famille_version("x_v" + derniere)[1] else None
 
 
 # ----------------------------------------------------------------- jeu
@@ -125,6 +137,8 @@ class EtatMod:
     sources: list[str] = field(default_factory=list)
     detail: str = ""
     liens: list[str] = field(default_factory=list)
+    # (version trouvee, version disponible) : une version plus recente existe sur la page du mod
+    perimee: tuple[str, str] | None = None
 
 
 @dataclass
@@ -141,6 +155,7 @@ class Analyse:
     # d'ouverture) : {ordre: [(code de langue, Correspondance)]} ; le joueur confirme avant les choix
     autre_langue: dict = field(default_factory=dict)
     langues_acceptees: dict = field(default_factory=dict)   # {ordre: code de langue} confirme par le joueur
+    anciennes: list = field(default_factory=list)   # versions depassees par une autre archive du dossier
 
     def accepter_langue(self, ordre, code: str, corr) -> None:
         """Le joueur garde la version d'une autre langue : le mod devient « trouve »."""
@@ -161,10 +176,13 @@ def analyser(m: dict, dossier: Path, langue: str | None = "fr") -> Analyse:
     mods = sorted(m["mods"], key=lambda x: x["ordre"])
     build = any(x["dossier_fr"] and (dossier / x["dossier_fr"]).is_dir() for x in mods[:20])
     reconnus, inconnus, espaces, illisibles, ecartes = None, [], {}, [], {}
+    anciennes = []
     if not build:
         from reconnaissance import inventorier, reconnaitre, lire_fichier, chercher_namespaces
         conts = inventorier(dossier)
         reconnus, inc = reconnaitre(m, conts, langue=langue, ecartes=ecartes)
+        anciennes = sorted(c.chemin.name for c in inc if c.remplacee)
+        inc = [c for c in inc if not c.remplacee]
         def _date(c):
             try:
                 return c.chemin.stat().st_mtime
@@ -234,6 +252,11 @@ def analyser(m: dict, dossier: Path, langue: str | None = "fr") -> Analyse:
             else:
                 e.etat = "trouve"
             e.sources = [c.conteneur.chemin.name for c in corr]
+            e.perimee = next((p for p in (version_perimee(n, x.get("derniere_version")) for n in e.sources) if p), None)
+            for c in corr:       # meme nom d'une version a l'autre : le contenu tranche
+                for k, v in x.get("contenu_ancien", {}).items():
+                    if k in c.conteneur.crc:
+                        e.perimee = (v, x["derniere_version"])
         etats.append(e)
         # options des installateurs (namespaces) lisibles avant installation
         if x["type"] == "patcher" and e.etat in ("trouve", "partiel"):
@@ -270,7 +293,103 @@ def analyser(m: dict, dossier: Path, langue: str | None = "fr") -> Analyse:
                 and any(p.get("langue") and pour_langue(p, langue) for p in paqs)):
             code = {p["nom"]: p.get("langue") for p in paqs}
             autre_langue[x["ordre"]] = [(code[c.paquet], c) for c in ecartes[x["ordre"]] if code.get(c.paquet)]
-    return Analyse(build, etats, inconnus, reconnus, espaces, illisibles, variantes_dispo, autre_langue)
+    return Analyse(build, etats, inconnus, reconnus, espaces, illisibles, variantes_dispo, autre_langue,
+                   anciennes=anciennes)
+
+
+# ------------------------------------------------- recuperer les archives du dossier Telechargements (v1.0.7)
+
+def dossier_telechargements() -> Path | None:
+    """Dossier Telechargements de Windows, meme deplace sur un autre disque par le joueur."""
+    if sys.platform == "win32":
+        try:
+            import ctypes
+            import uuid
+            guid = (ctypes.c_byte * 16).from_buffer_copy(uuid.UUID("374DE290-123F-4565-9164-39C4925E467B").bytes_le)
+            p = ctypes.c_wchar_p()
+            if ctypes.windll.shell32.SHGetKnownFolderPath(ctypes.byref(guid), 0, None, ctypes.byref(p)) == 0:
+                d = Path(p.value)
+                ctypes.windll.ole32.CoTaskMemFree(p)
+                if d.is_dir():
+                    return d
+        except (OSError, AttributeError, ValueError):
+            pass
+    d = Path.home() / "Downloads"
+    return d if d.is_dir() else None
+
+
+def chercher_telechargements(m: dict, source: Path, langue: str | None, dl: Path) -> list[Path]:
+    """Archives de « dl » utiles a la build et absentes (ou plus anciennes) dans le dossier des mods. Seuls les
+    fichiers a la racine sont regardes, et rien n'est modifie. Les archives deja presentes sont comparees en meme
+    temps : une archive de « dl » n'est retenue que si elle convient mieux qu'elles."""
+    from reconnaissance import EXT_ARCHIVES, inventorier, lister_archive, reconnaitre
+    fichiers = sorted((p for p in dl.iterdir() if p.is_file()), key=lambda p: p.name.lower())
+    # certains mods existent pour les deux jeux avec les memes fichiers : celui de KOTOR 1 reste ou il est
+    def pour_k1(p):
+        n = J.nom_normal(p.name)
+        return (re.search(r"(?<![a-z0-9])(k1|kotor[_-]?1)(?![a-z0-9])", n)
+                and not re.search(r"(?<![a-z0-9])(k2|kotor[_-]?2|tsl)(?![a-z0-9])", n))
+    conts = [lister_archive(p) for p in fichiers if p.suffix.lower() in EXT_ARCHIVES and not pour_k1(p)]
+    conts = [c for c in conts if c.entrees and not c.erreur]
+    res, _ = reconnaitre(m, inventorier(source) + conts, langue=langue)      # a egalite, le dossier des mods gagne
+    de_dl = {id(c) for c in conts}
+    pris = {x.conteneur.chemin for v in res.values() for x in v if id(x.conteneur) in de_dl}
+    pack = m.get("pack_langue", {}).get(langue or "", {})
+    if isinstance(pack, dict) and pack.get("traduction"):
+        mo = J.nom_normal(pack["traduction"])
+        ici = [c.chemin for c in conts if fnmatch.fnmatchcase(J.nom_normal(c.chemin.name), mo)]
+        la = patch_traduction(pack["traduction"], source)
+        if ici:
+            neuf = max(ici, key=_cle_version)
+            if not la or J.famille_version(neuf.name)[1] > J.famille_version(la.name)[1]:
+                pris.add(neuf)
+    # programmes : TSLRCM, 3C-FD, KMRP (seulement s'il n'y en a pas deja un)
+    motifs = [x["programme"] for x in m["mods"] if x.get("programme") and x.get("action") == "installer"]
+    motifs += [[e["exe"]] for e in m.get("etapes_finales", []) if e.get("exe")]
+    for mos in motifs:
+        if J.trouver_programme([source], mos):
+            continue
+        ici = [p for p in fichiers if any(fnmatch.fnmatch(p.name.lower(), mo.lower()) for mo in mos)]
+        if ici:
+            pris.add(max(ici, key=lambda p: p.stat().st_mtime))
+    return sorted(pris, key=lambda p: p.name.lower())
+
+
+def recuperer(fichiers: list[Path], dest: Path) -> tuple[list[str], list[tuple[str, str]]]:
+    """Deplace les archives dans le dossier des mods, sans jamais ecraser un fichier. D'un disque a l'autre,
+    l'original n'est efface qu'une fois la copie complete. Renvoie (noms deplaces, [(nom, probleme)])."""
+    import os
+    import shutil
+    ok, echecs = [], []
+    for p in fichiers:
+        cible, n = dest / p.name, 1
+        while cible.exists():
+            cible, n = dest / f"{p.stem} ({n}){p.suffix}", n + 1
+        tmp = cible.with_name(cible.name + ".part")
+        try:
+            if disque(p) == disque(dest):
+                os.rename(p, cible)
+            else:
+                taille = p.stat().st_size
+                libre = place_libre(dest)
+                if libre is not None and libre < taille:
+                    raise OSError(T("place insuffisante sur le disque {v0}", "not enough space on drive {v0}", v0=disque(dest)))
+                shutil.copy2(p, tmp)
+                if tmp.stat().st_size != taille:
+                    raise OSError(T("copie incomplète", "incomplete copy"))
+                os.rename(tmp, cible)
+                try:
+                    p.unlink()
+                except OSError:      # copie reussie, original retenu : sans consequence
+                    pass
+            ok.append(cible.name)
+        except OSError as e:
+            try:
+                tmp.unlink(missing_ok=True)
+            except OSError:
+                pass
+            echecs.append((p.name, e.strerror or str(e)))
+    return ok, echecs
 
 
 # --------------------------------------------------------------------------- place sur les disques (v1.0.3)

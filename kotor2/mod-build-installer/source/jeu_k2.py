@@ -15,6 +15,7 @@ Les fonctions renvoient des resultats ; c'est l'installateur qui les ecrit dans 
 from __future__ import annotations
 
 import os
+import re
 import shutil
 import stat
 import struct
@@ -578,3 +579,33 @@ def format_ecran() -> str:
         return "4:3" if h and l / h < 1.4 else "16:9"
     except Exception:
         return "16:9"
+
+
+def nom_normal(nom: str) -> str:
+    """Nom de fichier compare sans tenir compte des majuscules, ni des espaces mis a la place des tirets bas
+    (telechargements de Nexus : « TradDE KOTOR2 V0.9-1444-….zip »)."""
+    return re.sub(r"[\s_+]+", "_", nom.replace("%20", " ")).lower()
+
+
+def famille_version(nom: str) -> tuple[str, tuple[int, ...]]:
+    """(nom sans numero de version, version) d'une archive, pour comparer deux versions d'un meme mod.
+    « KOTOR2_New_Exile_v1.2.zip » -> (« kotor2_new_exile », (1, 2)). Le suffixe de Nexus (-1442-1-2-1) et le
+    « (1) » d'un double telechargement sont ignores ; ce qui suit la version reste (« _2k » et « _4k » sont deux
+    variantes, pas deux versions). Sans numero de version : ()."""
+    n = re.sub(r"\.(zip|7z|rar|exe)$", "", nom_normal(nom))
+    n = re.sub(r"_?\(\d+\)$", "", n)
+    n = re.sub(r"-\d{2,}(-[0-9a-z]+)+$", "", n)
+    m = (re.search(r"(?<![a-z])v[._]?(\d+(?:[._]\d+)*)(?![a-z0-9])", n)
+         or re.search(r"(?<![0-9.])(\d+(?:\.\d+)+)(?![a-z0-9])", n))
+    if not m:
+        return n, ()
+    v = [int(x) for x in re.split(r"[._]", m.group(1))]
+    while len(v) > 1 and v[-1] == 0:       # 1.0 = 1.0.0
+        v.pop()
+    return (n[:m.start()] + "|" + n[m.end():]).replace("_|", "|").replace("-|", "|"), tuple(v)
+
+
+def version_texte(nom: str) -> str:
+    """Numero de version ecrit dans le nom de l'archive, tel que le joueur le lit (« 1.0 »), ou « » ."""
+    m = re.search(r"(?<![a-z])v[._]?(\d+(?:[._]\d+)*)(?![a-z0-9])", nom_normal(nom))
+    return m.group(1).replace("_", ".") if m else ""

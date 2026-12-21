@@ -31,6 +31,8 @@ class Conteneur:
     entrees: list[str] = field(default_factory=list)   # chemins posix, casse d'origine
     erreur: str = ""
     tailles: dict[str, int] = field(default_factory=dict)  # chemin en minuscules -> taille
+    crc: set = field(default_factory=set)      # empreintes des fichiers (zip : lues dans l'index, sans decompresser)
+    remplacee: bool = False     # une version plus recente du meme mod est dans le dossier
 
     @property
     def entrees_min(self) -> list[str]:
@@ -107,6 +109,7 @@ def lister_archive(p: Path) -> Conteneur:
                     if not i.is_dir():
                         n = i.filename.replace("\\", "/")
                         c.entrees.append(n); c.tailles[n.lower()] = i.file_size
+                        c.crc.add(f"{i.CRC:08x}")
         elif ext == ".7z":
             try:
                 import py7zr
@@ -308,11 +311,12 @@ def reconnaitre(manifeste: dict, conteneurs: list[Conteneur], seuil: float = 0.6
     # packs de traduction des mods (TradFR_KOTOR2_v….zip...) : telecharges a cote des mods (comme K1 v1.4),
     # ils contiennent les fichiers traduits de nombreux mods et ne doivent jamais etre pris pour l'un d'eux
     import fnmatch
-    motifs = [p["traduction"].lower() for p in manifeste.get("pack_langue", {}).values()
+    from jeu_k2 import nom_normal
+    motifs = [nom_normal(p["traduction"]) for p in manifeste.get("pack_langue", {}).values()
               if isinstance(p, dict) and p.get("traduction")]
     motifs += [mo[:-4] + "*" for mo in motifs if mo.endswith(".zip")]   # pack decompresse dans un dossier
     conteneurs = [c for c in conteneurs
-                  if not any(fnmatch.fnmatch(c.chemin.name.lower(), mo) for mo in motifs)]
+                  if not any(fnmatch.fnmatchcase(nom_normal(c.chemin.name), mo) for mo in motifs)]
     candidats: list[Correspondance] = []
     for mod in manifeste["mods"]:
         a_patcher = paquets_a_patcher(mod)
@@ -346,6 +350,27 @@ def reconnaitre(manifeste: dict, conteneurs: list[Conteneur], seuil: float = 0.6
                     prec = sum(1 for i in paq["empreinte"] if not isinstance(i, str) and i[1] is not None)
                     candidats.append(Correspondance(mod["ordre"], paq["nom"], c, racine, s, cv,
                                                     n, len(paq["empreinte"]), ajout, prec, seulement))
+    # v1.0.7 : plusieurs versions d'un meme mod dans le dossier (memes nom et contenu, numero different) :
+    # seule la plus recente est gardee. Avant, l'ordre alphabetique decidait (« v1.1 » passait avant « v1.2 »).
+    from jeu_k2 import famille_version
+    fam = {id(c): famille_version(c.chemin.name) for c in conteneurs}
+    recente: dict = {}
+    for x in candidats:
+        f, v = fam[id(x.conteneur)]
+        if v:
+            cle = (x.ordre, x.paquet, f)
+            recente[cle] = max(recente.get(cle, ()), v)
+    avant = {id(x.conteneur) for x in candidats}
+    candidats = [x for x in candidats if not fam[id(x.conteneur)][1]
+                 or fam[id(x.conteneur)][1] == recente[(x.ordre, x.paquet, fam[id(x.conteneur)][0])]]
+    # deux versions de meme nom et de meme taille (texte defilant v1.0 et v1.1) : reconnues par leur contenu
+    vieux = {m["ordre"]: set(m["contenu_ancien"]) for m in manifeste["mods"] if m.get("contenu_ancien")}
+    perime = lambda x: bool(vieux.get(x.ordre, set()) & x.conteneur.crc)
+    a_jour = {(x.ordre, x.paquet) for x in candidats if not perime(x)}
+    candidats = [x for x in candidats if not perime(x) or (x.ordre, x.paquet) not in a_jour]
+    restants = {id(x.conteneur) for x in candidats}
+    for c in conteneurs:
+        c.remplacee = id(c) in avant and id(c) not in restants
     # attribution gloutonne : meilleurs scores, puis conteneur le mieux explique, puis empreinte verifiee
     # a la taille pres (ex. memes noms de videos : les tailles exactes designent la bonne version), puis
     # empreintes longues

@@ -50,6 +50,7 @@ ZONE_VISIBLE = (3160, 2080)             # partie de l'image a ne jamais rogner (
 ZONE_LARGE = (1000, 506, 2831, 1991)
 LARGEUR_MINI_CADRE = 850                # en dessous (en pixels a l'ecran), on passe a la zone large
 LISERE = "#b8893a"
+VIGNETTE = 120                          # cote de la vignette d'un mod, page des choix
 ACCENT, OK, ALERTE, ERREUR = "#d9a441", "#6cc08f", "#e2b04a", "#e07a7a"
 
 def etats():
@@ -581,6 +582,7 @@ class Fenetre(tk.Tk):
         self.liens = {}
         consignes = {}
         conseils_guide = {}
+        recentes, nouvelles = [], []      # versions plus recentes a telecharger
         for e in a.etats:
             lib, tag = etats().get(e.etat, (e.etat, ""))
             src = ", ".join(e.sources) if e.sources else (e.detail or (e.liens[0] if e.liens else ""))
@@ -599,6 +601,9 @@ class Fenetre(tk.Tk):
             elif e.etat == "trouve" and src:
                 # v1.0.1 : mod deja trouve : rappeler l'archive reconnue (et non « prenez le fichier principal »)
                 consignes[iid] = f"N° {str(e.ordre).replace('.0', '')} - {e.nom} : " + T("archive reconnue, rien à télécharger ({v0}).", "archive recognised, nothing to download ({v0}).", v0=src)
+            if e.perimee and e.etat in ("trouve", "partiel"):    # v1.0.7 : signaler une version depassee
+                self.signaler_version(t, iid, e.nom, e.perimee, consignes, recentes)
+                nouvelles.append(SimpleNamespace(ordre=e.ordre, etat="manquant", liens=e.liens))
             conseil = next((champ(x, "conseil_guide") for x in self.m["mods"] if x["ordre"] == e.ordre), "")
             if conseil:
                 conseils_guide[iid] = "⚠ " + conseil
@@ -631,6 +636,10 @@ class Fenetre(tk.Tk):
             self.liens[iid] = [pack_t["page"]] if pack_t.get("page") else []
             if fich:
                 consignes[iid] = T("Traduction des mods : ", "Mod translation: ") + fich
+            vieux = A.version_perimee(zip_t.name, pack_t.get("derniere_version")) if zip_t else None
+            if vieux:
+                self.signaler_version(t, iid, t.item(iid, "values")[1], vieux, consignes, recentes)
+                nouvelles.append(SimpleNamespace(ordre="TRAD", etat="manquant", liens=self.liens[iid]))
             if not zip_t and pack_t.get("page"):
                 trad_ligne = SimpleNamespace(ordre="TRAD", etat="manquant", liens=[pack_t["page"]])
         sb = ttk.Scrollbar(f, orient="vertical", command=t.yview)
@@ -648,6 +657,17 @@ class Fenetre(tk.Tk):
             text=consignes.get(t.focus(), T("Pas de consigne particulière pour ce mod : prenez le fichier principal.",
                                             "No special instruction for this mod: take the main file."))
             + ("\n" + conseils_guide[t.focus()] if t.focus() in conseils_guide else "")))
+        if recentes:
+            tk.Label(self.cadre, bg=FOND, fg=ALERTE, wraplength=self.larg - 24, justify="left",
+                     text=T("Versions plus récentes à télécharger : {v0}. Placez-les dans le dossier puis cliquez sur "
+                            "« Réanalyser ». Vous pouvez aussi continuer avec vos versions.",
+                            "Newer versions to download: {v0}. Put them in the folder, then click \"Scan again\". "
+                            "You can also go on with the versions you have.", v0=", ".join(recentes))).pack(anchor="w", pady=(6, 0))
+        if a.anciennes:
+            tk.Label(self.cadre, bg=FOND, fg=DISCRET, wraplength=self.larg - 24, justify="left",
+                     text=T("Versions plus anciennes, ignorées ({v0}) : ", "Older versions, ignored ({v0}): ",
+                            v0=len(a.anciennes)) + ", ".join(a.anciennes[:6])
+                     + (" …" if len(a.anciennes) > 6 else "")).pack(anchor="w", pady=(6, 0))
         if a.inconnus:
             tk.Label(self.cadre, bg=FOND, fg=DISCRET, wraplength=self.larg - 24, justify="left",
                      text=T("Non reconnus, ignorés ({v0}, les plus récents d'abord) : ", 'Not recognised, ignored ({v0}, newest first): ', v0=len(a.inconnus)) + ", ".join(a.inconnus[:12]) +
@@ -671,9 +691,13 @@ class Fenetre(tk.Tk):
             a_ouvrir.append(kmrp_ligne)
         if trad_ligne and "TRAD" not in self._deja_ouverts:
             a_ouvrir.insert(0, trad_ligne)
+        a_ouvrir += [e for e in nouvelles if e.liens and e.ordre not in self._deja_ouverts]
         boutons = [(T("Continuer", "Continue"), self.page_choix, "Accent.TButton", "right"),
                    (T("Réanalyser", "Scan again"), self.lancer_analyse, "TButton", "right"),
                    (T("Retour", "Back"), self.page_accueil, "TButton", "left")]
+        if self.dossier_dl():
+            boutons.insert(2, (T("Récupérer mes téléchargements", "Collect my downloads"),
+                               self.recuperer_telechargements, "TButton", "right"))
         if len(a_ouvrir) == 1:
             texte_lot = T("Ouvrir la dernière page de téléchargement", "Open the last download page")
         else:
@@ -682,10 +706,97 @@ class Fenetre(tk.Tk):
         if a_ouvrir:
             self._lot = 0
             self._a_ouvrir = a_ouvrir
-            boutons.insert(2, (texte_lot, self.ouvrir_lot, "TButton", "left"))
+            boutons.insert(len(boutons) - 1, (texte_lot, self.ouvrir_lot, "TButton", "left"))
         p = self.pied(boutons)
         self._btn_lot = next((b for b in p.winfo_children()
                              if isinstance(b, ttk.Button) and str(b.cget("text")) == texte_lot), None)
+
+    # -------------------------------------------- recuperer les archives du dossier Telechargements (v1.0.7)
+    def dossier_dl(self) -> Path | None:
+        """Dossier Telechargements, sauf si c'est deja le dossier des mods."""
+        dl, src = A.dossier_telechargements(), Path(self.var_sources.get().strip().strip('"'))
+        try:
+            return dl if dl and src.is_dir() and not os.path.samefile(dl, src) else None
+        except OSError:
+            return None
+
+    def en_arriere_plan(self, titre_page, texte, fonction, suite):
+        """Page d'attente pendant « fonction » (hors de la fenetre), puis suite(resultat, erreur)."""
+        self.vider()
+        self.entete(1, titre_page, texte)
+        barre = ttk.Progressbar(self.cadre, mode="indeterminate")
+        barre.pack(fill="x", pady=20)
+        barre.start(12)
+        fin: queue.Queue = queue.Queue()
+
+        def travail():
+            try:
+                fin.put((fonction(), None))
+            except Exception as e:
+                fin.put((None, f"{type(e).__name__}: {e}"))
+
+        def attendre():
+            try:
+                r = fin.get_nowait()
+            except queue.Empty:
+                self.after(150, attendre)
+                return
+            suite(*r)
+        threading.Thread(target=travail, daemon=True).start()
+        self.after(150, attendre)
+
+    def recuperer_telechargements(self):
+        """Cherche les archives de la build dans Telechargements ; elles ne sont deplacees qu'avec l'accord du joueur."""
+        dl, src = self.dossier_dl(), Path(self.var_sources.get().strip().strip('"'))
+        if not dl:
+            return
+
+        def trouve(liste, erreur):
+            if erreur:
+                messagebox.showerror(titre(), T("La recherche a échoué :\n", "The search failed:\n") + erreur)
+            elif not liste:
+                messagebox.showinfo(titre(), T("Aucune nouvelle archive de la build dans {v0}.",
+                                               "No new archive of the build in {v0}.", v0=dl))
+            else:
+                noms = "\n".join("• " + p.name for p in liste[:15])
+                if len(liste) > 15:
+                    noms += "\n" + T("… et {v0} de plus", "… and {v0} more", v0=len(liste) - 15)
+                if messagebox.askyesno(titre(), T(
+                        "Archives de la build trouvées dans vos téléchargements : {v0}\n\n{v1}\n\n"
+                        "Les déplacer dans {v2} ?\n\nVos autres fichiers ne seront pas touchés.",
+                        "Archives of the build found in your downloads: {v0}\n\n{v1}\n\n"
+                        "Move them to {v2}?\n\nYour other files will not be touched.", v0=len(liste), v1=noms, v2=src)):
+                    self.en_arriere_plan(
+                        T("Déplacement des archives…", "Moving the archives…"),
+                        T("Ne fermez pas l'installateur. D'un disque à l'autre, les grosses archives prennent quelques minutes.",
+                          "Do not close the installer. From one drive to another, large archives take a few minutes."),
+                        lambda: A.recuperer(liste, src), deplace)
+                    return
+            self.page_mods()
+
+        def deplace(resultat, erreur):
+            echecs = resultat[1] if resultat else [("", erreur)]
+            if echecs:
+                messagebox.showwarning(titre(), T(
+                    "Ces archives n'ont pas pu être déplacées (elles sont toujours dans vos téléchargements) :",
+                    "These archives could not be moved (they are still in your downloads):")
+                    + "\n\n" + "\n".join(f"• {n} : {e}" for n, e in echecs[:10]))
+            self.lancer_analyse()
+        self.en_arriere_plan(T("Recherche dans vos téléchargements…", "Searching your downloads…"),
+                             T("Seules les archives des mods de la build sont recherchées. Rien n'est déplacé sans votre accord.",
+                               "Only the archives of the build's mods are searched for. Nothing is moved without your agreement."),
+                             lambda: A.chercher_telechargements(self.m, src, self.langue_jeu, dl), trouve)
+
+    def signaler_version(self, t, iid, nom, versions, consignes, recentes):
+        """Ligne d'un mod dont l'archive est plus ancienne que la version connue de l'installateur."""
+        vue, neuve = versions
+        t.set(iid, "etat", T("⚠ ancienne version", "⚠ old version"))
+        t.set(iid, "fichier", T("La version {v0} est disponible.", "Version {v0} is available.", v0=neuve))
+        t.item(iid, tags=("alerte",))
+        consignes[iid] = f"{nom} : " + T(
+            "version {v0} trouvée, la {v1} est disponible. Double-cliquez pour ouvrir sa page.",
+            "version {v0} found, version {v1} is available. Double-click to open its page.", v0=vue, v1=neuve)
+        recentes.append(f"{nom} ({neuve})")
 
     def ouvrir_lot(self):
         """Ouvre les pages des mods a telecharger par lots de 10 (les liens de telechargement d'un mod :
@@ -778,12 +889,14 @@ class Fenetre(tk.Tk):
             nb += 1
             f = tk.Frame(zone, bg=PANNEAU, padx=12, pady=10)
             f.pack(fill="x", pady=4)
+            if x.get("vignette"):
+                f = self.cadre_vignette(f, x)
             tk.Label(f, text=f"{str(x['ordre']).replace('.0', '')}. {champ(x, 'nom').replace('**', '')}", bg=PANNEAU, fg=TEXTE,
                      font=("Segoe UI Semibold", 11)).pack(anchor="w")
             tk.Label(f, text=T("par ", "by ") + L.auteur(x, self.langue_jeu), bg=PANNEAU, fg=DISCRET).pack(anchor="w")
             if champ(x, "conseil_guide"):
                 tk.Label(f, text="⚠ " + champ(x, "conseil_guide"), bg=PANNEAU, fg=ALERTE, justify="left",
-                         wraplength=self.larg - 80).pack(anchor="w", pady=(4, 0))
+                         wraplength=self.larg - 80 - (VIGNETTE + 20 if x.get("vignette") else 0)).pack(anchor="w", pady=(4, 0))
             for genre, c in blocs:
                 if genre == "facultatif":
                     # alternative a un autre mod trouve (ex. cinematiques) : decochee par defaut
@@ -810,8 +923,9 @@ class Fenetre(tk.Tk):
                             v1.trace_add("write", lambda *a, v=v1, w=var: v.get() and w.set(False))
                             var._suit = True
                     ttk.Checkbutton(f, text=T("Installer ce mod facultatif", "Install this optional mod") + (" ★" if coche else "")
-                                    + T("  (décochez pour garder les fichiers d'origine ou ceux d'un autre mod)",
-                                        "  (untick to keep the original files or those of another mod)"),
+                                    + ("" if x.get("decoche_defaut") else
+                                       T("  (décochez pour garder les fichiers d'origine ou ceux d'un autre mod)",
+                                         "  (untick to keep the original files or those of another mod)")),
                                     variable=var).pack(anchor="w", pady=(6, 0))
                     if champ(x, "note_exclut"):
                         tk.Label(f, text=champ(x, "note_exclut"), bg=PANNEAU, fg=DISCRET, justify="left",
@@ -876,6 +990,47 @@ class Fenetre(tk.Tk):
                      bg=FOND, fg=DISCRET).pack(anchor="w")
         self.pied([(T("Installer", "Install"), self.page_installation, "Accent.TButton", "right"),
                    (T("Retour", "Back"), self.page_mods, "TButton", "left")])
+
+    def cadre_vignette(self, f, x):
+        """Vignette du mod a droite (clic : image agrandie) ; renvoie le cadre de gauche pour les textes.
+        Demande de Alcias01200, 20/12 : montrer le visage de la nouvelle Exilee avant de le choisir."""
+        try:
+            from PIL import Image, ImageTk
+            source = Image.open(A.chemin_donnees(x["vignette"])).convert("RGB")
+            petite = ImageTk.PhotoImage(source.resize((VIGNETTE, VIGNETTE), Image.LANCZOS))
+        except Exception:
+            return f        # image absente : le choix reste utilisable
+        droite = tk.Frame(f, bg=PANNEAU)
+        droite.pack(side="right", anchor="n", padx=(12, 0))
+        img = tk.Label(droite, image=petite, bg=PANNEAU, cursor="hand2", highlightthickness=1, highlightbackground=LISERE)
+        img.image = petite      # reference gardee, sinon Tk efface l'image
+        img.pack()
+        tk.Label(droite, text=T("Cliquez pour agrandir", "Click to enlarge"), bg=PANNEAU, fg=DISCRET,
+                 font=("Segoe UI", 8)).pack()
+        img.bind("<Button-1>", lambda e: self.agrandir_vignette(source, champ(x, "nom")))
+        gauche = tk.Frame(f, bg=PANNEAU)
+        gauche.pack(side="left", fill="both", expand=True)
+        return gauche
+
+    def agrandir_vignette(self, source, nom):
+        from PIL import Image, ImageTk
+        cote = min(source.width, self.winfo_height() - 160)
+        grande = ImageTk.PhotoImage(source.resize((cote, cote), Image.LANCZOS))
+        f = tk.Toplevel(self, bg=FOND, padx=12, pady=12, highlightthickness=2, highlightbackground=LISERE)
+        f.title(nom)
+        f.transient(self)
+        f.resizable(False, False)
+        l = tk.Label(f, image=grande, bg=FOND, cursor="hand2")
+        l.image = grande
+        l.pack()
+        l.bind("<Button-1>", lambda e: f.destroy())
+        f.bind("<Escape>", lambda e: f.destroy())
+        f.update_idletasks()
+        x = self.winfo_rootx() + (self.winfo_width() - f.winfo_reqwidth()) // 2
+        y = self.winfo_rooty() + (self.winfo_height() - f.winfo_reqheight()) // 2
+        f.geometry(f"+{max(0, x)}+{max(0, y)}")
+        f.grab_set()
+        f.focus_set()
 
     def choix_retenus(self):
         choix = {}
