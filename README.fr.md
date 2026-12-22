@@ -25,6 +25,7 @@ Mods, traductions et installateurs pour **Star Wars: Knights of the Old Republic
 | [KOTOR 1 Mod Build Installer](kotor1/mod-build-installer) | Installe dans l'ordre les plus de 180 mods du guide Neocities. | [Deadly Stream](https://deadlystream.com/files/file/3204-kotor-1-mod-build-installer-neocities-guide/) |
 | [KOTOR 1 Mod Build Translations](kotor1/mod-build-translations) | Traductions des mods de la build en français, allemand, espagnol et italien. | [Deadly Stream](https://deadlystream.com/files/file/3188-kotor-1-mod-build-translations-french-german-spanish-italian/) |
 | [KOTOR 1 HD Cutscenes](kotor1/hd-cutscenes) | Les 61 cinématiques agrandies 4 fois, en cinq langues. | [Deadly Stream](https://deadlystream.com/files/file/3219-kotor-1-hd-cutscenes-fr-en-de-it-es/) |
+| [New Revan: Warrior and Strategist](kotor1/new-revan) | Un nouveau visage masculin pour Revan, avec sa vignette et une chute mesurée vers le côté obscur. | [Deadly Stream](https://deadlystream.com/files/file/3258-new-revan-warrior-and-strategist-version-10/) |
 
 ## Téléchargements
 
