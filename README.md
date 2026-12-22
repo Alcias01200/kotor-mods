@@ -24,7 +24,8 @@ Mods, translations and installers for **Star Wars: Knights of the Old Republic**
 |---|---|---|
 | [KOTOR 1 Mod Build Installer](kotor1/mod-build-installer) | Installs the 180+ mods of the Neocities guide in order. | [Deadly Stream](https://deadlystream.com/files/file/3204-kotor-1-mod-build-installer-neocities-guide/) |
 | [KOTOR 1 Mod Build Translations](kotor1/mod-build-translations) | Translations of the build's mods into French, German, Spanish and Italian. | [Deadly Stream](https://deadlystream.com/files/file/3188-kotor-1-mod-build-translations-french-german-spanish-italian/) |
-| [KOTOR 1 HD Cutscenes](kotor1/hd-cutscenes) | The 61 cutscenes upscaled x4, in five languages. | [Deadly Stream](https://deadlystream.com/files/file/3219-kotor-1-hd-cutscenes-fr-en-de-it-es/) | [New Revan: Warrior and Strategist](kotor1/new-revan) | A new male face for Revan, with its portrait and a measured fall to the dark side. | [Deadly Stream](https://deadlystream.com/files/file/3258-new-revan-warrior-and-strategist-version-10/) |
+| [KOTOR 1 HD Cutscenes](kotor1/hd-cutscenes) | The 61 cutscenes upscaled x4, in five languages. | [Deadly Stream](https://deadlystream.com/files/file/3219-kotor-1-hd-cutscenes-fr-en-de-it-es/) |
+| [New Revan: Warrior and Strategist](kotor1/new-revan) | A new male face for Revan, with its portrait and a measured fall to the dark side. | [Deadly Stream](https://deadlystream.com/files/file/3258-new-revan-warrior-and-strategist-version-10/) |
 
 ## Downloads
 
